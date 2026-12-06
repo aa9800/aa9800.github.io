@@ -6,8 +6,8 @@ title: TODO(name) # the website title
 first_name: TODO(name)
 middle_name:
 last_name:
-contact_note: TODO(contact)
-description: TODO(one-line-intro)
+contact_note: Email is the best way to reach me.
+description: Biotechnology student (double major in Computer Engineering) building edge Physical AI robots for real labs.
 footer_text: >
   <a href="/rclone-client.html">rclone client</a> &middot; <a href="/privacy.html">Privacy</a> &middot;
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
