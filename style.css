@@ -104,3 +104,4 @@ main{padding:52px clamp(24px,4.5vw,72px) 72px;max-width:1120px}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important}
 }
+.caption + .plates{margin-top:24px}
