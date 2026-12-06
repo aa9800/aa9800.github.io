@@ -2,6 +2,7 @@
 layout: page
 title: LabKeeper
 description: Edge Physical AI robot for lab security and inventory.
+img: assets/img/labkeeper-twin.png
 importance: 1
 category: work
 ---

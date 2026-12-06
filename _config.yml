@@ -2,10 +2,10 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: TODO(name) # the website title
-first_name: TODO(name)
+title: Haedong Yeo # the website title
+first_name: Haedong
 middle_name:
-last_name:
+last_name: Yeo
 contact_note: Email is the best way to reach me.
 description: Biotechnology student (double major in Computer Engineering) building edge Physical AI robots for real labs.
 footer_text: >
@@ -319,8 +319,8 @@ display_categories: ["external-services"] # these categories will be displayed o
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: [TODO(name)]
-  first_name: [TODO(name)]
+  last_name: [Yeo]
+  first_name: [Haedong]
 
   style: apa
   locale: en
