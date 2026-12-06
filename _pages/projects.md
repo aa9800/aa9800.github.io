@@ -18,7 +18,7 @@ horizontal: false
   </div>
 </div>
 
-<!--
+{% comment %}
 TripFlow stub (repo is private for now; do not link it). To enable, add _projects/5_tripflow.md:
   layout: page, title: TripFlow, description: TODO(tripflow-description), importance: 5, category: work
--->
+{% endcomment %}
