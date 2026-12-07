@@ -1,11 +1,90 @@
 # aa9800.github.io
 
-Portfolio site of Haedong Yeo: https://aa9800.github.io
+Personal portfolio site of Haedong Yeo — **[aa9800.github.io](https://aa9800.github.io)**.  
+Hand-written static HTML, CSS, and vanilla JS under [`site/`](site/), with no build step, deployed to GitHub Pages via GitHub Actions.
 
-Hand-written static HTML and CSS in `site/`, with no build step. A push to `main` that touches
-`site/` runs `.github/workflows/deploy.yml`, which copies `site/` to the `gh-pages` branch that
-GitHub Pages serves.
+> **한국어 요약**: 생명공학과 컴퓨터공학을 복수전공하며 엣지 Physical AI 로봇과 웹 소프트웨어를 만드는 여해동의 포트폴리오 사이트 저장소입니다. 빌드 도구 없이 [`site/`](site/) 아래 정적 HTML·CSS·바닐라 JS로 작성되어 있으며, `main` 브랜치에 푸시하면 GitHub Actions가 `site/`를 `gh-pages` 브랜치로 배포합니다.
 
-- `site/privacy.html` and `site/rclone-client.html` are kept at their old URLs on purpose.
-- Fonts (Archivo, Geist Mono) are self-hosted under `site/fonts/` (SIL Open Font License).
-- Preview locally: `python -m http.server -d site 8000`, then open http://localhost:8000.
+---
+
+## Featured Projects
+
+| Project | Role / Share | Key Numbers & Highlights | Link |
+| --- | --- | --- | --- |
+| **LabKeeper** | Team of 2 (`81%` surviving lines by `git blame`) — Pi robot software, edge vision, Isaac Sim digital twin, admin/safety, Supabase backend | YOLO11 nano on NCNN (10 lab items + person); `25.6` FPS measured on Raspberry Pi 5 (320 input, 2 threads); runs at `10` FPS AI for thermal headroom | [aa9800/LabBot](https://github.com/aa9800/LabBot) |
+| **MechaDog** | Team of 3 (`127/501` PRs authored) — FastAPI/WebSocket dashboard integration, LD19 LiDAR relay & calibration, patrol logic, Korean voice assistant | `10` Hz control command link; `600` ms fail-safe latch; full 4-zone demo route in ~`6` min (`2026-10-06`) | [3-minute demo video](https://github.com/PJW-1/mechadog/releases/tag/demo-final) |
+| **Sillage** | Solo | Fragrance-blending web app; up to 3 notes/stage from 35 mixed in OKLab; RAG over `55` perfumes; MCP server (perfume search, note lookup, weather) | [aa9800/Sillage](https://github.com/aa9800/Sillage) |
+| **Study Archive** | Solo | Personal coursework archive (React, TypeScript, Express); commits and pushes via local `git` CLI so no token reaches the browser | [aa9800/Mirea](https://github.com/aa9800/Mirea) |
+
+### Preview
+
+| LabKeeper Digital Twin | MechaDog 3D Control Dashboard |
+| :---: | :---: |
+| ![LabKeeper digital twin top view](site/img/labkeeper-twin.jpg) | ![MechaDog 3D control dashboard](site/img/mechadog-twin.jpg) |
+| *Sample inventory from repo seed files via local mock, robot offline.* | *Built-in example scene, no robot connected.* |
+
+| Sillage Atelier | Study Archive Detail |
+| :---: | :---: |
+| ![Sillage atelier](site/img/sillage-atelier.jpg) | ![Study Archive entry detail](site/img/archive-detail.jpg) |
+| *Captured in demo mode without an OpenAI key.* | *Running on real coursework entries.* |
+
+---
+
+## Tech Stack & Structure
+
+- **Frontend**: Hand-written static HTML5, CSS3 (sticky rail layout, contribution share bars, original aspect-ratio screenshot trays, tabular spec lists), and vanilla JS ([`site/rail.js`](site/rail.js)) — no framework, no bundler, no build step.
+- **Typography**: Self-hosted variable fonts under [`site/fonts/`](site/fonts/) — Archivo ([`OFL-Archivo.txt`](site/fonts/OFL-Archivo.txt)) and Geist Mono ([`OFL-GeistMono.txt`](site/fonts/OFL-GeistMono.txt)), licensed under the SIL Open Font License.
+- **Deployment**: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) (`JamesIves/github-pages-deploy-action@v4`).
+
+```text
+.
+├── .github/workflows/deploy.yml   # Deploys site/ to gh-pages on push to main
+└── site/
+    ├── index.html                 # Main portfolio page
+    ├── style.css                  # Layout, typography, share bars, responsive rules
+    ├── rail.js                    # Active-section tracking & share bar animation
+    ├── 404.html                   # Custom 404 page
+    ├── robots.txt                 # Crawler policy
+    ├── .nojekyll                  # Disables Jekyll processing on GitHub Pages
+    ├── fonts/                     # Self-hosted Archivo & Geist Mono woff2 + OFL licenses
+    ├── img/                       # Original aspect-ratio project screenshots (8 JPEGs)
+    ├── projects/                  # Legacy URL redirect stubs (/projects/* -> /#*)
+    ├── privacy.html               # Preserved legacy page
+    └── rclone-client.html         # Preserved legacy page
+```
+
+---
+
+## Local Preview & Deployment
+
+### Preview locally
+
+No install or build step is required. Serve `site/` with any static HTTP server:
+
+```bash
+python -m http.server -d site 8000
+```
+
+Then open `http://localhost:8000`.
+
+### Deploy
+
+Pushing to `main` with changes under `site/` or `.github/workflows/deploy.yml` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) (also triggerable manually via `workflow_dispatch`), copying `site/` to the `gh-pages` branch served by GitHub Pages.
+
+---
+
+## Limitations & Notes
+
+- **Screenshot conditions**:
+  - **LabKeeper** screenshots show sample inventory from the repo seed files through a local mock with the robot offline (the `LIVE` badges reflect the wired data source name).
+  - **MechaDog** dashboard screenshot shows the built-in example scene with no robot connected; the robot photo ([`site/img/mechadog-robot.jpg`](site/img/mechadog-robot.jpg)) is a frame from the team's demo video.
+  - **Sillage** screenshots were captured in demo mode without an OpenAI key.
+  - **Study Archive** screenshots were captured on real coursework entries.
+- **Share bar definitions**: LabKeeper (`81%`) reflects surviving lines by `git blame`; MechaDog (`127/501`) reflects pull requests authored. Without JavaScript, share bars default to full display (`--fill: 1`).
+- **Preserved URLs**: [`site/privacy.html`](site/privacy.html), [`site/rclone-client.html`](site/rclone-client.html), and the redirect stubs under [`site/projects/`](site/projects/) are intentionally kept at their existing paths.
+
+---
+
+## Role
+
+This portfolio repository (`aa9800.github.io`) is authored and maintained solo. Individual project team sizes and personal contributions are listed in the [Featured Projects](#featured-projects) table and on the live site.
