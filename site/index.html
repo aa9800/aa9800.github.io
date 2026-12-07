@@ -36,6 +36,11 @@
       <span class="val">127<small>/501 PRs</small></span>
       <span class="meter" aria-hidden="true"><i></i></span>
     </a>
+    <a href="#npu" data-share="33" style="--share:33">
+      <span class="name">NPU On-Device</span>
+      <span class="val">1<small> of 3 Pis</small></span>
+      <span class="meter" aria-hidden="true"><i></i></span>
+    </a>
     <a href="#sillage" data-share="100" style="--share:100">
       <span class="name">Sillage</span>
       <span class="val"><small>solo</small></span>
@@ -47,7 +52,7 @@
       <span class="meter" aria-hidden="true"><i></i></span>
     </a>
   </nav>
-  <p class="note">Bars show my share of each project. LabKeeper: surviving lines by <code>git blame</code>. MechaDog: pull requests I authored.</p>
+  <p class="note">Bars show my share of each project. LabKeeper: surviving lines by <code>git blame</code>. MechaDog: pull requests I authored. NPU On-Device: the part I built, one of three Pis.</p>
 
   <div class="contact">
     <a href="mailto:a980000a@gmail.com">a980000a@gmail.com</a>
@@ -62,7 +67,7 @@
         <span class="num" aria-hidden="true">01</span>
         <h2 id="h-labkeeper">LabKeeper</h2>
       </div>
-      <p class="proj-meta">Team of 2 · 81% of lines · <a href="https://github.com/aa9800/LabBot">aa9800/LabBot</a></p>
+      <p class="proj-meta">Team of 2 · 81% surviving lines (<code>git blame</code>) · <a href="https://github.com/aa9800/LabBot">aa9800/LabBot</a></p>
     </header>
     <div class="plates">
       <figure style="--ar:1360/946"><img src="img/labkeeper-twin.jpg" width="1360" height="946" alt="LabKeeper digital twin: top view of the virtual lab with storage stations and the robot; a selected reagent shows its stock, expiry, Isaac Sim coordinates, robot stop coordinates and USD prim"></figure>
@@ -93,7 +98,7 @@
         <span class="num" aria-hidden="true">02</span>
         <h2 id="h-mechadog">MechaDog</h2>
       </div>
-      <p class="proj-meta">Team of 3 · 127/501 PRs · <a href="https://github.com/PJW-1/mechadog/releases/tag/demo-final">3-minute demo video</a></p>
+      <p class="proj-meta">Team of 3 · 127 of 501 PRs I authored · <a href="https://github.com/PJW-1/mechadog/releases/tag/demo-final">3-minute demo video</a></p>
     </header>
     <div class="plates">
       <figure style="--ar:1440/900"><img src="img/mechadog-twin.jpg" width="1440" height="900" alt="MechaDog control dashboard in 3D: an isometric factory floor with two robots, a check-needed marker and a patrol route" loading="lazy"></figure>
@@ -115,10 +120,38 @@
     </div>
   </article>
 
-  <article class="project" id="sillage" aria-labelledby="h-sillage">
+  <article class="project" id="npu" aria-labelledby="h-npu">
     <header class="proj-head">
       <div class="proj-title">
         <span class="num" aria-hidden="true">03</span>
+        <h2 id="h-npu">NPU On-Device</h2>
+      </div>
+      <p class="proj-meta">Team of 3 · food Pi · <a href="https://github.com/aa9800/npu-on-device">aa9800/npu-on-device</a></p>
+    </header>
+    <div class="plates">
+      <figure style="--ar:1440/900"><img src="img/npu-v5-ap50.jpg" width="1440" height="900" alt="Bar chart of V5 YOLOv8s per-class AP50 on the Open Images single-object test, from 25 for carrot to 75 for lemon" loading="lazy"></figure>
+      <figure style="--ar:1440/810"><img src="img/npu-system.jpg" width="1440" height="810" alt="Team diagram: face recognition and food recognition feed a server Pi that finds the user, marks items O or X and suggests recipes on the refrigerator screen" loading="lazy"></figure>
+    </div>
+    <p class="caption">Per-class AP50 of the deployed model on real single-object photos (Open Images test, 13 classes; eggplant and onion are not in that set), and the team's system diagram. Not yet evaluated with real food in a real refrigerator.</p>
+    <div class="body">
+      <div class="lede">
+        <p>A refrigerator assistant built by three students on three Raspberry Pi 5 boards with Hailo-8L NPUs. My part is the food Pi: a top-down camera detects 15 kinds of produce, tracks each item and counts it in or out as it crosses the refrigerator opening.</p>
+        <p class="part"><span>My part</span> Data, training, ONNX export and INT8 HEF compile for the Hailo-8L, and the Pi app with ByteTrack and zone counting. Teammates built the face Pi and the server Pi.</p>
+      </div>
+      <dl class="spec">
+        <div><dt>Model</dt><dd>YOLOv8s, 15 classes, INT8 HEF with NMS inside</dd></div>
+        <div><dt>Accuracy</dt><dd>mAP50 <b>58.8</b>% on real single-object photos (V4: 31.9%)</dd></div>
+        <div><dt>On the Pi</dt><dd>NPU <b>18.7</b> ms vs CPU 391 ms per frame; 30 FPS with camera</dd></div>
+        <div><dt>Team</dt><dd>Three people</dd></div>
+        <div><dt>Code</dt><dd><a href="https://github.com/aa9800/npu-on-device">aa9800/npu-on-device</a></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="project" id="sillage" aria-labelledby="h-sillage">
+    <header class="proj-head">
+      <div class="proj-title">
+        <span class="num" aria-hidden="true">04</span>
         <h2 id="h-sillage">Sillage</h2>
       </div>
       <p class="proj-meta">Solo · <a href="https://github.com/aa9800/Sillage">aa9800/Sillage</a></p>
@@ -145,7 +178,7 @@
   <article class="project" id="archive" aria-labelledby="h-archive">
     <header class="proj-head">
       <div class="proj-title">
-        <span class="num" aria-hidden="true">04</span>
+        <span class="num" aria-hidden="true">05</span>
         <h2 id="h-archive">Study Archive</h2>
       </div>
       <p class="proj-meta">Solo · <a href="https://github.com/aa9800/Mirea">aa9800/Mirea</a></p>
