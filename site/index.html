@@ -132,15 +132,15 @@
       <figure style="--ar:1440/900"><img src="img/npu-v5-ap50.jpg" width="1440" height="900" alt="Bar chart of V5 YOLOv8s per-class AP50 on the Open Images single-object test, from 25 for carrot to 75 for lemon" loading="lazy"></figure>
       <figure style="--ar:1440/810"><img src="img/npu-system.jpg" width="1440" height="810" alt="Team diagram: face recognition and food recognition feed a server Pi that finds the user, marks items O or X and suggests recipes on the refrigerator screen" loading="lazy"></figure>
     </div>
-    <p class="caption">Per-class AP50 of the deployed model on real single-object photos (Open Images test, 13 classes; eggplant and onion are not in that set), and the team's system diagram. Not yet evaluated with real food in a real refrigerator.</p>
+    <p class="caption">Per-class AP50 of V5 YOLOv8s measured in GPU FP32 before HEF compile (Open Images single-object photos, 13 classes; eggplant and onion are not in that set), and the team's system diagram. Not yet evaluated with real food in a real refrigerator.</p>
     <div class="body">
       <div class="lede">
-        <p>A refrigerator assistant built by three students on three Raspberry Pi 5 boards with Hailo-8L NPUs. My part is the food Pi: a top-down camera detects 15 kinds of produce, tracks each item and counts it in or out as it crosses the refrigerator opening.</p>
+        <p>A refrigerator assistant built by three students across three Raspberry Pi 5 boards (face, food, and server). My part is the food Pi with a Hailo-8L NPU: a top-down camera detects 15 kinds of produce, tracks each item and counts it in or out as it crosses the refrigerator opening.</p>
         <p class="part"><span>My part</span> Data, training, ONNX export and INT8 HEF compile for the Hailo-8L, and the Pi app with ByteTrack and zone counting. Teammates built the face Pi and the server Pi.</p>
       </div>
       <dl class="spec">
         <div><dt>Model</dt><dd>YOLOv8s, 15 classes, INT8 HEF with NMS inside</dd></div>
-        <div><dt>Accuracy</dt><dd>mAP50 <b>58.8</b>% on real single-object photos (V4: 31.9%)</dd></div>
+        <div><dt>Accuracy</dt><dd>mAP50 <b>58.8</b>% (V4: 31.9%), GPU FP32 before HEF compile on Open Images single-object photos (13 classes)</dd></div>
         <div><dt>On the Pi</dt><dd>NPU <b>18.7</b> ms vs CPU 391 ms per frame; 30 FPS with camera</dd></div>
         <div><dt>Team</dt><dd>Three people</dd></div>
         <div><dt>Code</dt><dd><a href="https://github.com/aa9800/npu-on-device">aa9800/npu-on-device</a></dd></div>

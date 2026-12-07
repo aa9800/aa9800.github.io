@@ -13,6 +13,7 @@ Hand-written static HTML, CSS, and vanilla JS under [`site/`](site/), with no bu
 | --- | --- | --- | --- |
 | **LabKeeper** | Team of 2 (`81%` surviving lines by `git blame`) — Pi robot software, edge vision, Isaac Sim digital twin, admin/safety, Supabase backend | YOLO11 nano on NCNN (10 lab items + person); `25.6` FPS measured on Raspberry Pi 5 (320 input, 2 threads); runs at `10` FPS AI for thermal headroom | [aa9800/LabBot](https://github.com/aa9800/LabBot) |
 | **MechaDog** | Team of 3 (`127/501` PRs authored) — FastAPI/WebSocket dashboard integration, LD19 LiDAR relay & calibration, patrol logic, Korean voice assistant | `10` Hz control command link; fail-safe latches after `600` ms without a valid command; full 4-zone demo route in ~`6` min (`2026-10-06`) | [3-minute demo video](https://github.com/PJW-1/mechadog/releases/tag/demo-final) |
+| **NPU On-Device** | Team of 3 (`1 of 3 Pis`) — food Pi: data, training, ONNX/INT8 HEF compile for Hailo-8L, ByteTrack & zone counting | YOLOv8s (15 classes, INT8 HEF); mAP50 `58.8%` (V4: `31.9%`, GPU FP32 before HEF compile on Open Images 13-class single-object photos); NPU `18.7` ms vs CPU `391` ms/frame, `30` FPS with camera; not yet evaluated in a real refrigerator | [aa9800/npu-on-device](https://github.com/aa9800/npu-on-device) |
 | **Sillage** | Solo | Fragrance-blending web app; up to 3 notes/stage from 35 mixed in OKLab; RAG over `55` perfumes (LLM picks only from those); MCP server (perfume search, note lookup, weather) | [aa9800/Sillage](https://github.com/aa9800/Sillage) |
 | **Study Archive** | Solo | Personal coursework archive (React, TypeScript, Express); commits and pushes via local `git` CLI so no token reaches the browser | [aa9800/Mirea](https://github.com/aa9800/Mirea) |
 
@@ -47,7 +48,7 @@ Hand-written static HTML, CSS, and vanilla JS under [`site/`](site/), with no bu
     ├── robots.txt                 # Crawler policy
     ├── .nojekyll                  # Disables Jekyll processing on GitHub Pages
     ├── fonts/                     # Self-hosted Archivo & Geist Mono woff2 + OFL licenses
-    ├── img/                       # Original aspect-ratio project screenshots (8 JPEGs)
+    ├── img/                       # Original aspect-ratio project images (10 JPEGs)
     ├── projects/                  # Legacy URL redirect stubs (/projects/* -> /#*)
     ├── privacy.html               # Preserved legacy page
     └── rclone-client.html         # Preserved legacy page
@@ -78,9 +79,10 @@ Pushing changes under `site/` or `.github/workflows/deploy.yml` to `main` runs [
 - **Screenshot conditions**:
   - **LabKeeper** screenshots show sample inventory from the repo seed files through a local mock with the robot offline (the `LIVE` badges reflect the wired data source name).
   - **MechaDog** dashboard screenshot shows the built-in example scene with no robot connected; the robot photo ([`site/img/mechadog-robot.jpg`](site/img/mechadog-robot.jpg)) is a frame from the team's demo video.
+  - **NPU On-Device** chart ([`site/img/npu-v5-ap50.jpg`](site/img/npu-v5-ap50.jpg)) shows V5 YOLOv8s per-class AP50 measured in GPU FP32 before HEF compile on Open Images single-object photos (13 classes; eggplant and onion not in that set), alongside the team's system diagram ([`site/img/npu-system.jpg`](site/img/npu-system.jpg)); not yet evaluated with real food in a real refrigerator.
   - **Sillage** screenshots were captured in demo mode without an OpenAI key.
   - **Study Archive** screenshots were captured on real coursework entries.
-- **Share bar definitions**: LabKeeper (`81%`) reflects surviving lines by `git blame`; MechaDog (`127/501`) reflects pull requests authored. Without JavaScript, share bars default to full display (`--fill: 1`).
+- **Share bar definitions**: LabKeeper (`81%`) reflects surviving lines by `git blame`; MechaDog (`127/501`) reflects pull requests authored; NPU On-Device (`1 of 3 Pis`) reflects the food Pi built by me. Without JavaScript, share bars default to full display (`--fill: 1`).
 - **Preserved URLs**: [`site/privacy.html`](site/privacy.html), [`site/rclone-client.html`](site/rclone-client.html), and the redirect stubs under [`site/projects/`](site/projects/) are intentionally kept at their existing paths.
 
 ---
