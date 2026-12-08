@@ -16,6 +16,7 @@ Hand-written static HTML, CSS, and vanilla JS under [`site/`](site/), with no bu
 | **NPU On-Device** | Team of 3 (`1 of 3 Pis`) — food Pi: data, training, ONNX/INT8 HEF compile for Hailo-8L, ByteTrack & zone counting | YOLOv8s (15 classes, INT8 HEF); mAP50 `58.8%` (V4: `31.9%`, GPU FP32 before HEF compile on Open Images 13-class single-object photos); NPU `18.7` ms vs CPU `391` ms/frame, `30` FPS with camera; not yet evaluated in a real refrigerator | [aa9800/npu-on-device](https://github.com/aa9800/npu-on-device) |
 | **Sillage** | Solo | Fragrance-blending web app; up to 3 notes/stage from 35 mixed in OKLab; RAG over `55` perfumes (LLM picks only from those); MCP server (perfume search, note lookup, weather) | [aa9800/Sillage](https://github.com/aa9800/Sillage) |
 | **Study Archive** | Solo | Personal coursework archive (React, TypeScript, Express); commits and pushes via local `git` CLI so no token reaches the browser | [aa9800/Mirea](https://github.com/aa9800/Mirea) |
+| **TripFlow** | Graduation team project (`team lead`) — overall planning, service scope & UX design; 2026 solo public rework (security fixes, tests, Docker Compose, KO/EN UI, redesign) with Claude Code | Turns YouTube travel video subtitles (`yt-dlp`, rules + optional Gemini) into map-checked place candidates (Kakao Maps in Korea, Google Maps abroad) for manual day-by-day planning, route/time checks, and community sharing | [aa9800/travel-planner](https://github.com/aa9800/travel-planner) |
 
 ### Preview
 
@@ -48,7 +49,7 @@ Hand-written static HTML, CSS, and vanilla JS under [`site/`](site/), with no bu
     ├── robots.txt                 # Crawler policy
     ├── .nojekyll                  # Disables Jekyll processing on GitHub Pages
     ├── fonts/                     # Self-hosted Archivo & Geist Mono woff2 + OFL licenses
-    ├── img/                       # Original aspect-ratio project images (10 JPEGs)
+    ├── img/                       # Original aspect-ratio project images (13 JPEGs)
     ├── projects/                  # Legacy URL redirect stubs (/projects/* -> /#*)
     ├── privacy.html               # Preserved legacy page
     └── rclone-client.html         # Preserved legacy page
@@ -82,7 +83,8 @@ Pushing changes under `site/` or `.github/workflows/deploy.yml` to `main` runs [
   - **NPU On-Device** chart ([`site/img/npu-v5-ap50.jpg`](site/img/npu-v5-ap50.jpg)) shows V5 YOLOv8s per-class AP50 measured in GPU FP32 before HEF compile on Open Images single-object photos (13 classes; eggplant and onion not in that set), alongside the team's system diagram ([`site/img/npu-system.jpg`](site/img/npu-system.jpg)); not yet evaluated with real food in a real refrigerator.
   - **Sillage** screenshots were captured in demo mode without an OpenAI key.
   - **Study Archive** screenshots were captured on real coursework entries.
-- **Share bar definitions**: LabKeeper (`81%`) reflects surviving lines by `git blame`; MechaDog (`127/501`) reflects pull requests authored; NPU On-Device (`1 of 3 Pis`) reflects the food Pi built by me. Without JavaScript, share bars default to full display (`--fill: 1`).
+  - **TripFlow** screenshots were captured in the local dev environment (English UI): the place extractor used a free-tier map key on a Japan video example, and the day-by-day planner was captured without an external map key so the live map falls back to a schematic route view.
+- **Share bar definitions**: LabKeeper (`81%`) reflects surviving lines by `git blame`; MechaDog (`127/501`) reflects pull requests authored; NPU On-Device (`1 of 3 Pis`) reflects the food Pi built by me; TripFlow (`team lead`) leaves the share bar empty because coding ownership was not strictly split. Without JavaScript, share bars default to full display (`--fill: 1`).
 - **Preserved URLs**: [`site/privacy.html`](site/privacy.html), [`site/rclone-client.html`](site/rclone-client.html), and the redirect stubs under [`site/projects/`](site/projects/) are intentionally kept at their existing paths.
 
 ---
