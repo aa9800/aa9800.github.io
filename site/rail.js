@@ -1,13 +1,21 @@
-// Rail index: highlight the project being read and fill its share meter the first time it is reached.
-// Without this script every meter is already full (--share is inline, --fill defaults to 1).
+// Rail index: mark the project being read, and keep the project list folded on narrow screens.
+// Without this script the list stays open and every link still works.
 (function () {
+  var toc = document.querySelector('.toc');
+  var narrow = window.matchMedia('(max-width: 760px)');
+  function fold() { if (toc) toc.open = !narrow.matches; }
+  fold();
+  if (narrow.addEventListener) narrow.addEventListener('change', fold);
+
+  // On narrow screens, close the list after a project is picked from it.
+  if (toc) toc.addEventListener('click', function (e) {
+    if (narrow.matches && e.target.closest('a')) toc.open = false;
+  });
+
   var links = Array.prototype.slice.call(document.querySelectorAll('.index a'));
   var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  if (sections.some(function (s) { return !s; })) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!links.length || sections.some(function (s) { return !s; })) return;
   var current = -1;
-
-  if (!reduce) links.forEach(function (a) { a.style.setProperty('--fill', '0'); });
 
   function activate(i) {
     if (i === current) return;
@@ -15,7 +23,7 @@
     links.forEach(function (a, j) {
       var on = j === i;
       a.classList.toggle('on', on);
-      if (on) { a.setAttribute('aria-current', 'true'); a.style.setProperty('--fill', '1'); }
+      if (on) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
   }
@@ -31,13 +39,10 @@
     activate(i);
   }
 
-  // Four rects per event is cheap enough to compute directly.
+  // One rect per project per event is cheap enough to compute directly.
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   window.addEventListener('hashchange', update);
   window.addEventListener('load', update);
   update();
-
-  // Fill the remaining meters shortly after load so the rail reads complete without scrolling.
-  setTimeout(function () { links.forEach(function (a) { a.style.setProperty('--fill', '1'); }); }, 700);
 })();
