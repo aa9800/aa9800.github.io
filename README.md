@@ -3,7 +3,7 @@
 Personal portfolio site of Haedong Yeo — **[aa9800.github.io](https://aa9800.github.io)**.  
 Hand-written static HTML, CSS, and vanilla JS under [`site/`](site/), with no build step, deployed to GitHub Pages via GitHub Actions.
 
-> **한국어 요약**: 생명공학과 컴퓨터공학을 복수전공하며 엣지 Physical AI 로봇과 웹 소프트웨어를 만드는 여해동의 포트폴리오 사이트 저장소입니다. 빌드 도구 없이 [`site/`](site/) 아래 정적 HTML·CSS·바닐라 JS로 작성되어 있으며, `main` 브랜치에 `site/` 또는 `.github/workflows/deploy.yml` 변경을 푸시하거나 `main`에서 수동 실행하면 GitHub Actions가 `site/`를 `gh-pages` 브랜치로 배포합니다.
+> **한국어 요약**: 생명공학과 컴퓨터공학을 전공하고 로봇과 엣지 기기용 비전 시스템과 웹 소프트웨어를 만드는 여해동의 포트폴리오 사이트 저장소입니다. 빌드 도구 없이 [`site/`](site/) 아래 정적 HTML·CSS·바닐라 JS로 작성되어 있으며, `main` 브랜치에 `site/` 또는 `.github/workflows/deploy.yml` 변경을 푸시하거나 `main`에서 수동 실행하면 GitHub Actions가 `site/`를 `gh-pages` 브랜치로 배포합니다.
 
 ---
 
