@@ -79,13 +79,13 @@ Pushing changes under `site/` or `.github/workflows/deploy.yml` to `main` runs [
 ## Limitations & Notes
 
 - **Screenshot conditions**:
-  - **LabKeeper** screenshots show sample inventory from the repo seed files through a local mock with the robot offline (the `LIVE` badges reflect the wired data source name).
+  - **LabKeeper** screenshot shows sample inventory from the repo seed files through a local mock with the robot offline (the `LIVE` badges reflect the wired data source name).
   - **MechaDog** dashboard screenshot shows the built-in example scene with no robot connected; the robot photo ([`site/img/mechadog-robot.jpg`](site/img/mechadog-robot.jpg)) is a frame from the team's demo video.
   - **NPU On-Device** chart ([`site/img/npu-v5-ap50.jpg`](site/img/npu-v5-ap50.jpg)) shows V5 YOLOv8s per-class AP50 measured in GPU FP32 before HEF compile on Open Images single-object photos (13 classes; eggplant and onion not in that set), alongside the team's system diagram ([`site/img/npu-system.jpg`](site/img/npu-system.jpg)); not yet evaluated with real food in a real refrigerator.
   - **Sillage** screenshot was captured in demo mode without an OpenAI key.
   - **TripFlow** planner screenshot was captured in the local dev environment (English UI) without an external map key, so the live map falls back to a schematic route view.
   - **Study Archive** is listed without a screenshot on the site.
-- **Contribution numbers**: LabKeeper (`81%`) is surviving lines by `git blame`; MechaDog (`127/501`) is pull requests authored. They are shown as text next to the measurement they describe, not as comparable bars. Without JavaScript the project list stays open and every link works.
+- **Contribution numbers**: LabKeeper (`81%`) is surviving lines by `git blame`; MechaDog (`127/501`) is pull requests authored. They are shown as text next to the measurement they describe, not as comparable bars. Without JavaScript the project list starts open and every link works.
 - **Preserved URLs**: [`site/privacy.html`](site/privacy.html), [`site/rclone-client.html`](site/rclone-client.html), and the redirect stubs under [`site/projects/`](site/projects/) are intentionally kept at their existing paths.
 
 ---

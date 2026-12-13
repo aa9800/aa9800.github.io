@@ -74,7 +74,7 @@ main{padding:48px clamp(24px,4.5vw,72px) 76px;max-width:1120px}
 .project h2,.project h3{margin:0;font-weight:700;font-stretch:78%;font-size:clamp(2rem,3vw,2.5rem);line-height:1;letter-spacing:-.015em}
 .proj-meta{margin:0;font-family:var(--mono);font-size:.8125rem;line-height:1.5;color:var(--muted)}
 
-.lede p,.compact .text > p,.mini > p{margin:0;max-width:66ch;line-height:1.68;text-wrap:pretty}
+.lede p,.compact .text > p:not(.links),.mini > p:not(.links){margin:0;max-width:66ch;line-height:1.68;text-wrap:pretty}
 .lede p + p{margin-top:14px}
 .part{color:var(--muted);padding-left:12px;border-left:2px solid var(--line-strong);line-height:1.62}
 .part span{color:var(--ink);font-weight:600;margin-right:.4em}
@@ -103,7 +103,7 @@ main{padding:48px clamp(24px,4.5vw,72px) 76px;max-width:1120px}
 .compact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,3.5vw,44px);align-items:start}
 .compact .shot{margin:0}
 .compact h3,.mini h3{font-size:clamp(1.5rem,2.2vw,1.875rem)}
-.compact .text > p + p{margin-top:12px}
+.compact .text > p:not(.links) + p:not(.links){margin-top:12px}
 .points{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .points li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.9375rem;line-height:1.5}
 .compact .links{margin-top:16px}
@@ -136,7 +136,7 @@ main{padding:48px clamp(24px,4.5vw,72px) 76px;max-width:1120px}
   .toc summary::after{content:"+";color:var(--accent);font-size:1rem}
   .toc[open] summary::after{content:"−"}
   .toc .index{margin:0;padding:0 6px 10px}
-  .index a::before{display:none}
+  .index a::before{top:8px;bottom:8px}
   .contact{flex-direction:row;flex-wrap:wrap;gap:8px 18px;margin-top:16px;padding-top:14px}
   main{padding:32px 16px 56px}
   .project{padding-bottom:52px;margin-bottom:52px}
@@ -158,5 +158,5 @@ main{padding:48px clamp(24px,4.5vw,72px) 76px;max-width:1120px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before{transition:none!important}
+  *,*::before,*::after{transition:none!important}
 }

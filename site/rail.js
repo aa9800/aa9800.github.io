@@ -6,9 +6,11 @@
   function fold() { if (toc) toc.open = !narrow.matches; }
   fold();
   if (narrow.addEventListener) narrow.addEventListener('change', fold);
+  else if (narrow.addListener) narrow.addListener(fold);
 
   // On narrow screens, close the list after a project is picked from it.
   if (toc) toc.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     if (narrow.matches && e.target.closest('a')) toc.open = false;
   });
 
@@ -30,7 +32,18 @@
 
   // The project being read is the last one whose top has passed 40% of the viewport height.
   // At the bottom of the page the last project wins, since a short section may never reach that line.
+  // After following a link, keep its project marked until the reader scrolls on their own,
+  // so a short last section at the bottom of the page does not take the mark.
+  var pinned = -1;
+  function pin() {
+    var i = links.findIndex(function (a) { return a.getAttribute('href') === location.hash; });
+    pinned = i;
+    if (i >= 0) activate(i); else update();
+  }
+  function unpin() { if (pinned >= 0) { pinned = -1; update(); } }
+
   function update() {
+    if (pinned >= 0) return;
     var line = window.innerHeight * 0.4;
     var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     var i = 0;
@@ -42,7 +55,8 @@
   // One rect per project per event is cheap enough to compute directly.
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
-  window.addEventListener('hashchange', update);
-  window.addEventListener('load', update);
-  update();
+  window.addEventListener('hashchange', pin);
+  ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (t) { window.addEventListener(t, unpin, { passive: true }); });
+  window.addEventListener('load', function () { if (pinned < 0) update(); });
+  if (location.hash) pin(); else update();
 })();
