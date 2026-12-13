@@ -4,13 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haedong Yeo · Portfolio</title>
-<meta name="description" content="Haedong Yeo, biotechnology and computer engineering student. Edge Physical AI robots (LabKeeper, MechaDog, NPU On-Device) and web apps including Sillage, Study Archive, and TripFlow.">
+<meta name="description" content="Haedong Yeo builds computer vision systems for robots and edge devices and measures them on real hardware: LabKeeper, NPU On-Device and MechaDog, plus Sillage, TripFlow and Study Archive.">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://aa9800.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Haedong Yeo · Portfolio">
-<meta property="og:description" content="Biotechnology and computer engineering student building edge Physical AI robots and web applications including TripFlow.">
+<meta property="og:description" content="Computer vision on robots and edge devices, measured on real hardware: a Raspberry Pi 5 lab robot, a Hailo-8L NPU food detector and a quadruped patrol robot.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aa9800.github.io/">
+<meta property="og:image" content="https://aa9800.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Haedong Yeo: computer vision on robots and edge devices, with screenshots of LabKeeper, NPU On-Device and MechaDog">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -20,44 +26,24 @@
 <header class="rail">
   <div class="id">
     <h1>Haedong Yeo</h1>
-    <p class="who">Biotechnology student, double major in computer engineering, Konkuk University GLOCAL Campus. I build edge Physical AI robots and the software that runs them.</p>
-    <p class="who ko" lang="ko">생명공학과 컴퓨터공학을 함께 공부하며 엣지 Physical AI 로봇을 만듭니다.</p>
+    <p class="claim">I build computer vision systems for robots and edge devices, then measure how they perform on real hardware.</p>
+    <p class="who">Biotechnology student, double major in computer engineering, Konkuk University GLOCAL Campus.</p>
+    <p class="who ko" lang="ko">생명공학과 컴퓨터공학을 함께 공부하며, 로봇과 엣지 기기에 비전 시스템을 올리고 실제 하드웨어에서 측정합니다.</p>
   </div>
 
-  <p class="rail-label" id="projects-label">Selected work</p>
-  <nav class="index" aria-labelledby="projects-label">
-    <a href="#labkeeper" data-share="81" style="--share:81">
-      <span class="name">LabKeeper</span>
-      <span class="val">81<small>% of lines</small></span>
-      <span class="meter" aria-hidden="true"><i></i></span>
-    </a>
-    <a href="#mechadog" data-share="25" style="--share:25">
-      <span class="name">MechaDog</span>
-      <span class="val">127<small>/501 PRs</small></span>
-      <span class="meter" aria-hidden="true"><i></i></span>
-    </a>
-    <a href="#npu" data-share="33" style="--share:33">
-      <span class="name">NPU On-Device</span>
-      <span class="val">1<small> of 3 Pis</small></span>
-      <span class="meter" aria-hidden="true"><i></i></span>
-    </a>
-    <a href="#sillage" data-share="100" style="--share:100">
-      <span class="name">Sillage</span>
-      <span class="val"><small>solo</small></span>
-      <span class="meter" aria-hidden="true"><i></i></span>
-    </a>
-    <a href="#archive" data-share="100" style="--share:100">
-      <span class="name">Study Archive</span>
-      <span class="val"><small>solo</small></span>
-      <span class="meter" aria-hidden="true"><i></i></span>
-    </a>
-    <a href="#tripflow">
-      <span class="name">TripFlow</span>
-      <span class="val"><small>team lead</small></span>
-      <span class="meter" aria-hidden="true"><i></i></span>
-    </a>
-  </nav>
-  <p class="note">Bars show my share of each project. LabKeeper: surviving lines by <code>git blame</code>. MechaDog: pull requests I authored. NPU On-Device: the part I built, one of three Pis. TripFlow: graduation team project I led, then took over solo for a 2026 rework, no split percentage.</p>
+  <details class="toc" open>
+    <summary>All projects</summary>
+    <nav class="index" aria-label="Projects">
+      <p class="group">Selected work</p>
+      <a href="#labkeeper"><span class="name">LabKeeper</span><span class="role">vision · robot software</span></a>
+      <a href="#npu"><span class="name">NPU On-Device</span><span class="role">training · NPU deploy</span></a>
+      <a href="#mechadog"><span class="name">MechaDog</span><span class="role">patrol · LiDAR</span></a>
+      <p class="group">Also built</p>
+      <a href="#sillage"><span class="name">Sillage</span><span class="role">solo</span></a>
+      <a href="#tripflow"><span class="name">TripFlow</span><span class="role">team lead</span></a>
+      <a href="#archive"><span class="name">Study Archive</span><span class="role">solo</span></a>
+    </nav>
+  </details>
 
   <div class="contact">
     <a href="mailto:a980000a@gmail.com">a980000a@gmail.com</a>
@@ -72,169 +58,135 @@
         <span class="num" aria-hidden="true">01</span>
         <h2 id="h-labkeeper">LabKeeper</h2>
       </div>
-      <p class="proj-meta">Team of 2 · 81% surviving lines (<code>git blame</code>) · <a href="https://github.com/aa9800/LabBot">aa9800/LabBot</a></p>
+      <p class="proj-meta">Team of two · Raspberry Pi 5 · YOLO11n · Isaac Sim · Supabase</p>
     </header>
-    <div class="plates">
-      <figure style="--ar:1360/946"><img src="img/labkeeper-twin.jpg" width="1360" height="946" alt="LabKeeper digital twin: top view of the virtual lab with storage stations and the robot; a selected reagent shows its stock, expiry, Isaac Sim coordinates, robot stop coordinates and USD prim"></figure>
+    <div class="lede">
+      <p>A Raspberry Pi 5 robot for biotech labs that handle hazardous materials. It tracks equipment loans and stock and watches for night-time safety events, while an administrator follows it on a digital twin of the lab.</p>
+      <p class="part"><span>My part</span> Robot software on the Pi, edge vision, the Isaac Sim digital twin and virtual lab, admin and safety features, Supabase backend. My teammate built the first web frontend: rentals, inventory, chatbot and notifications.</p>
     </div>
-    <p class="caption">Digital twin top view with a reagent selected: storage location code, Isaac Sim coordinates, robot stop coordinates. The LIVE badges name the data source the page is wired to; here it served sample inventory from the repo seed files through a local mock, robot offline.</p>
-    <div class="plates">
-      <figure style="--ar:1440/900"><img src="img/labkeeper-admin.jpg" width="1440" height="900" alt="LabBot admin dashboard with inventory counters and the item table" loading="lazy"></figure>
-    </div>
-    <p class="caption">Admin dashboard, same sample data.</p>
-    <div class="body">
-      <div class="lede">
-        <p>A Raspberry Pi 5 robot for biotech labs that handle hazardous materials. It tracks equipment loans and stock and watches for night-time safety events, while an administrator follows it on a digital twin of the lab.</p>
-        <p class="part"><span>My part</span> Robot software on the Pi, edge vision, the Isaac Sim digital twin and virtual lab, admin and safety features, Supabase backend. My teammate built the first web frontend: rentals, inventory, chatbot and notifications.</p>
-      </div>
-      <dl class="spec">
-        <div><dt>Vision</dt><dd>One YOLO11 nano model, 10 lab items + person, on NCNN</dd></div>
-        <div><dt>Measured</dt><dd><b>25.6</b> FPS on the Pi 5 at 320 input, 2 threads</dd></div>
-        <div><dt>Runs at</dt><dd><b>10</b> FPS AI for thermal headroom</dd></div>
-        <div><dt>Team</dt><dd>Two people</dd></div>
-        <div><dt>Code</dt><dd><a href="https://github.com/aa9800/LabBot">aa9800/LabBot</a></dd></div>
-      </dl>
-    </div>
-  </article>
-
-  <article class="project" id="mechadog" aria-labelledby="h-mechadog">
-    <header class="proj-head">
-      <div class="proj-title">
-        <span class="num" aria-hidden="true">02</span>
-        <h2 id="h-mechadog">MechaDog</h2>
-      </div>
-      <p class="proj-meta">Team of 3 · 127 of 501 PRs I authored · <a href="https://github.com/PJW-1/mechadog/releases/tag/demo-final">3-minute demo video</a></p>
-    </header>
-    <div class="plates">
-      <figure style="--ar:1440/900"><img src="img/mechadog-twin.jpg" width="1440" height="900" alt="MechaDog control dashboard in 3D: an isometric factory floor with two robots, a check-needed marker and a patrol route" loading="lazy"></figure>
-      <figure class="tall" style="--ar:608/804"><img src="img/mechadog-robot.jpg" width="608" height="804" alt="The yellow quadruped robot walking its taped patrol route" loading="lazy"></figure>
-    </div>
-    <p class="caption">Control dashboard in its 3D view, shown with the built-in example scene and no robot connected. With it, the robot on its demo route, a frame from the team's demo video.</p>
-    <div class="body">
-      <div class="lede">
-        <p>One quadruped robot that runs either a night-guard patrol (confirm, authenticate, alarm) or a factory-safety patrol (fallen people, fallen objects, blocked aisles). A person confirms and clears alarms on the control screen and can stop it at any time.</p>
-        <p class="part"><span>My part</span> FastAPI and WebSocket control dashboard integration, LiDAR integration (LD19 relay firmware, mount-angle calibration, navigation), autonomous patrol logic, Korean voice assistant.</p>
-      </div>
-      <dl class="spec">
-        <div><dt>Control link</dt><dd><b>10</b> Hz command link</dd></div>
-        <div><dt>Fail-safe</dt><dd>Latches after <b>600</b> ms without a valid command</dd></div>
-        <div><dt>Field run</dt><dd>Full 4-zone demo route in about <b>6</b> min, 2026-10-06</dd></div>
-        <div><dt>Team</dt><dd>Three people, <b>127</b> of 501 PRs mine</dd></div>
-        <div><dt>Watch</dt><dd><a href="https://github.com/PJW-1/mechadog/releases/tag/demo-final">3-minute demo video</a></dd></div>
-      </dl>
-    </div>
+    <dl class="facts">
+      <div><dt>25.6 FPS</dt><dd>Measured: YOLO11n on NCNN, 10 lab items + person, on the Pi 5 at 320 input, 2 threads</dd></div>
+      <div><dt>10 FPS</dt><dd>The rate I run the detector at, to leave thermal headroom on the Pi</dd></div>
+      <div><dt>81%</dt><dd>of the surviving lines are mine, by <code>git blame</code></dd></div>
+    </dl>
+    <figure class="shot" style="--ar:1360/946">
+      <a href="img/labkeeper-twin.jpg" aria-label="Open the digital twin screenshot at full size"><img src="img/labkeeper-twin.jpg" width="1360" height="946" alt="LabKeeper digital twin: top view of the virtual lab with storage stations and the robot; a selected reagent shows its stock, expiry, Isaac Sim coordinates, robot stop coordinates and USD prim"></a>
+      <figcaption>Digital twin with a reagent selected: storage location code, Isaac Sim coordinates and robot stop coordinates. The LIVE badges name the data source the page is wired to; here a local mock served sample inventory from the repo seed files, robot offline.</figcaption>
+    </figure>
+    <p class="links"><a href="https://github.com/aa9800/LabBot">Code · aa9800/LabBot</a></p>
   </article>
 
   <article class="project" id="npu" aria-labelledby="h-npu">
     <header class="proj-head">
       <div class="proj-title">
-        <span class="num" aria-hidden="true">03</span>
+        <span class="num" aria-hidden="true">02</span>
         <h2 id="h-npu">NPU On-Device</h2>
       </div>
-      <p class="proj-meta">Team of 3 · food Pi · <a href="https://github.com/aa9800/npu-on-device">aa9800/npu-on-device</a></p>
+      <p class="proj-meta">Team of three · food Pi · Raspberry Pi 5 · Hailo-8L · YOLOv8s</p>
     </header>
-    <div class="plates">
-      <figure style="--ar:1440/900"><img src="img/npu-v5-ap50.jpg" width="1440" height="900" alt="Bar chart of V5 YOLOv8s per-class AP50 on the Open Images single-object test, from 25 for carrot to 75 for lemon" loading="lazy"></figure>
-      <figure style="--ar:1440/810"><img src="img/npu-system.jpg" width="1440" height="810" alt="Team diagram: face recognition and food recognition feed a server Pi that finds the user, marks items O or X and suggests recipes on the refrigerator screen" loading="lazy"></figure>
+    <div class="lede">
+      <p>A refrigerator assistant built by three students across three Raspberry Pi 5 boards (face, food, and server). My part is the food Pi with a Hailo-8L NPU: a top-down camera detects 15 kinds of produce, tracks each item and counts it in or out as it crosses the refrigerator opening.</p>
+      <p class="part"><span>My part</span> Data, training, ONNX export and INT8 HEF compile for the Hailo-8L, and the Pi app with ByteTrack and zone counting. Teammates built the face Pi and the server Pi.</p>
     </div>
-    <p class="caption">Per-class AP50 of V5 YOLOv8s measured in GPU FP32 before HEF compile (Open Images single-object photos, 13 classes; eggplant and onion are not in that set), and the team's system diagram. Not yet evaluated with real food in a real refrigerator.</p>
-    <div class="body">
-      <div class="lede">
-        <p>A refrigerator assistant built by three students across three Raspberry Pi 5 boards (face, food, and server). My part is the food Pi with a Hailo-8L NPU: a top-down camera detects 15 kinds of produce, tracks each item and counts it in or out as it crosses the refrigerator opening.</p>
-        <p class="part"><span>My part</span> Data, training, ONNX export and INT8 HEF compile for the Hailo-8L, and the Pi app with ByteTrack and zone counting. Teammates built the face Pi and the server Pi.</p>
-      </div>
-      <dl class="spec">
-        <div><dt>Model</dt><dd>YOLOv8s, 15 classes, INT8 HEF with NMS inside</dd></div>
-        <div><dt>Accuracy</dt><dd>mAP50 <b>58.8</b>% (V4: 31.9%), GPU FP32 before HEF compile on Open Images single-object photos (13 classes)</dd></div>
-        <div><dt>On the Pi</dt><dd>NPU <b>18.7</b> ms vs CPU 391 ms per frame; 30 FPS with camera</dd></div>
-        <div><dt>Team</dt><dd>Three people</dd></div>
-        <div><dt>Code</dt><dd><a href="https://github.com/aa9800/npu-on-device">aa9800/npu-on-device</a></dd></div>
-      </dl>
-    </div>
+    <dl class="facts">
+      <div><dt>18.7 ms</dt><dd>Detection per frame on the Hailo-8L NPU, against 391 ms on the same Pi 5's CPU</dd></div>
+      <div><dt>30 FPS</dt><dd>The whole pipeline with the camera, tracking and in/out counting</dd></div>
+      <div><dt>58.8%</dt><dd>mAP50 of V5 on 1,017 held-out Open Images single-object photos covering 13 of the 15 classes, GPU FP32 before HEF compile (V4: 31.9% on the same set)</dd></div>
+    </dl>
+    <p class="caveat">Not yet evaluated with real food in a real refrigerator. V5 also trained on Open Images train photos, so part of the gain over V4 comes from training on the same source.</p>
+    <figure class="shot" style="--ar:1440/900">
+      <a href="img/npu-v5-ap50.jpg" aria-label="Open the per-class AP50 chart at full size"><img src="img/npu-v5-ap50.jpg" width="1440" height="900" alt="Bar chart of V5 YOLOv8s per-class AP50 on the Open Images single-object test, from 25 for carrot to 75 for lemon" loading="lazy"></a>
+      <figcaption>Per-class AP50 of V5 on that test set, 13 classes (eggplant and onion are not in it).</figcaption>
+    </figure>
+    <figure class="shot narrow" style="--ar:1440/810">
+      <a href="img/npu-system.jpg" aria-label="Open the team system diagram at full size"><img src="img/npu-system.jpg" width="1440" height="810" alt="Team diagram: face recognition and food recognition feed a server Pi that finds the user, marks items O or X and suggests recipes on the refrigerator screen" loading="lazy"></a>
+      <figcaption>The team's system. My part is the food-recognition Pi.</figcaption>
+    </figure>
+    <p class="links"><a href="https://github.com/aa9800/npu-on-device">Code · aa9800/npu-on-device</a></p>
   </article>
 
-  <article class="project" id="sillage" aria-labelledby="h-sillage">
+  <article class="project" id="mechadog" aria-labelledby="h-mechadog">
     <header class="proj-head">
       <div class="proj-title">
-        <span class="num" aria-hidden="true">04</span>
-        <h2 id="h-sillage">Sillage</h2>
+        <span class="num" aria-hidden="true">03</span>
+        <h2 id="h-mechadog">MechaDog</h2>
       </div>
-      <p class="proj-meta">Solo · <a href="https://github.com/aa9800/Sillage">aa9800/Sillage</a></p>
+      <p class="proj-meta">Team of three · quadruped patrol robot · FastAPI · WebSocket · LD19 LiDAR</p>
     </header>
-    <div class="plates">
-      <figure style="--ar:1440/900"><img src="img/sillage-atelier.jpg" width="1440" height="900" alt="Sillage atelier: choosing notes while the bottle and background change color" loading="lazy"></figure>
-      <figure style="--ar:1440/900"><img src="img/sillage-chat.jpg" width="1440" height="900" alt="Sillage chat reading Seoul weather through an MCP tool and swapping the notes" loading="lazy"></figure>
+    <div class="lede">
+      <p>One quadruped robot that runs either a night-guard patrol (confirm, authenticate, alarm) or a factory-safety patrol (fallen people, fallen objects, blocked aisles). A person confirms and clears alarms on the control screen and can stop it at any time.</p>
+      <p class="part"><span>My part</span> FastAPI and WebSocket control dashboard integration, LiDAR integration (LD19 relay firmware, mount-angle calibration, navigation), autonomous patrol logic, Korean voice assistant.</p>
     </div>
-    <p class="caption">The atelier, and the chat that checks live Seoul weather through an MCP tool and swaps the notes. Both captured in demo mode, without an OpenAI key.</p>
-    <div class="body">
-      <div class="lede">
+    <dl class="facts">
+      <div><dt>~6 min</dt><dd>Full 4-zone demo route in the field run on 2026-10-06</dd></div>
+      <div><dt>600 ms</dt><dd>The fail-safe latches after this long without a valid command on the 10 Hz command link</dd></div>
+      <div><dt>127</dt><dd>of the team's 501 pull requests are mine</dd></div>
+    </dl>
+    <div class="pair">
+      <figure class="shot tall" style="--ar:608/804">
+        <a href="img/mechadog-robot.jpg" aria-label="Open the robot photo at full size"><img src="img/mechadog-robot.jpg" width="608" height="804" alt="The yellow quadruped robot walking its taped patrol route" loading="lazy"></a>
+        <figcaption>The robot on its demo route, a frame from the team's 3-minute demo video.</figcaption>
+      </figure>
+      <figure class="shot" style="--ar:1440/900">
+        <a href="img/mechadog-twin.jpg" aria-label="Open the control dashboard screenshot at full size"><img src="img/mechadog-twin.jpg" width="1440" height="900" alt="MechaDog control dashboard in 3D: an isometric factory floor with two robots, a check-needed marker and a patrol route" loading="lazy"></a>
+        <figcaption>Control dashboard in its 3D view, shown with the built-in example scene and no robot connected.</figcaption>
+      </figure>
+    </div>
+    <p class="links"><a href="https://github.com/PJW-1/mechadog/releases/tag/demo-final">Demo video · 3 min</a> <a href="https://github.com/aa9800/mechadog">Code · aa9800/mechadog</a></p>
+  </article>
+
+  <section class="also" aria-labelledby="h-also">
+    <h2 class="also-label" id="h-also">Also built</h2>
+
+    <article class="project compact" id="sillage" aria-labelledby="h-sillage">
+      <figure class="shot" style="--ar:1440/900">
+        <a href="img/sillage-chat.jpg" aria-label="Open the Sillage chat screenshot at full size"><img src="img/sillage-chat.jpg" width="1440" height="900" alt="Sillage chat reading Seoul weather through an MCP tool and swapping the notes" loading="lazy"></a>
+        <figcaption>The chat checks live Seoul weather through an MCP tool and swaps the notes. Demo mode, without an OpenAI key.</figcaption>
+      </figure>
+      <div class="text">
+        <header class="proj-head">
+          <div class="proj-title"><span class="num" aria-hidden="true">04</span><h3 id="h-sillage">Sillage</h3></div>
+          <p class="proj-meta">Solo · React · FastAPI · MCP</p>
+        </header>
         <p>A fragrance-blending web app for people new to perfume. Pick notes, describe a scene or upload a photo; the liquid in a Blender-rendered bottle and the background change color together, and the app recommends real perfumes that share those notes.</p>
+        <ul class="points">
+          <li>Up to 3 notes per stage from 35, mixed in OKLab</li>
+          <li>RAG over 55 perfumes; the LLM picks only from those</li>
+          <li>MCP server: perfume search, note lookup, weather</li>
+        </ul>
+        <p class="links"><a href="https://github.com/aa9800/Sillage">Code · aa9800/Sillage</a></p>
       </div>
-      <dl class="spec">
-        <div><dt>Blending</dt><dd>Up to 3 notes per stage from 35, mixed in OKLab</dd></div>
-        <div><dt>Curation</dt><dd>RAG over <b>55</b> perfumes; the LLM picks only from those</dd></div>
-        <div><dt>Tools</dt><dd>MCP server: perfume search, note lookup, weather</dd></div>
-        <div><dt>Team</dt><dd>Solo</dd></div>
-        <div><dt>Code</dt><dd><a href="https://github.com/aa9800/Sillage">aa9800/Sillage</a></dd></div>
-      </dl>
-    </div>
-  </article>
+    </article>
 
-  <article class="project" id="archive" aria-labelledby="h-archive">
-    <header class="proj-head">
-      <div class="proj-title">
-        <span class="num" aria-hidden="true">05</span>
-        <h2 id="h-archive">Study Archive</h2>
-      </div>
-      <p class="proj-meta">Solo · <a href="https://github.com/aa9800/Mirea">aa9800/Mirea</a></p>
-    </header>
-    <div class="plates">
-      <figure style="--ar:1440/900"><img src="img/archive-list.jpg" width="1440" height="900" alt="Study Archive list page showing a total of eleven records as coursework cards" loading="lazy"></figure>
-      <figure style="--ar:1440/900"><img src="img/archive-detail.jpg" width="1440" height="900" alt="Study Archive entry detail with run output, a result image and highlighted code" loading="lazy"></figure>
-    </div>
-    <p class="caption">The archive running on my real coursework entries: the list, and one entry's output and code.</p>
-    <div class="body">
-      <div class="lede">
-        <p>A personal coursework archive. Each entry keeps the problem, code, results and lessons in one place, and saving it commits and pushes the entry to GitHub through the local git CLI, so no token reaches the browser.</p>
-      </div>
-      <dl class="spec">
-        <div><dt>Stack</dt><dd>React, TypeScript, Express</dd></div>
-        <div><dt>Team</dt><dd>Solo</dd></div>
-        <div><dt>Code</dt><dd><a href="https://github.com/aa9800/Mirea">aa9800/Mirea</a></dd></div>
-      </dl>
-    </div>
-  </article>
-
-  <article class="project" id="tripflow" aria-labelledby="h-tripflow">
-    <header class="proj-head">
-      <div class="proj-title">
-        <span class="num" aria-hidden="true">06</span>
-        <h2 id="h-tripflow">TripFlow</h2>
-      </div>
-      <p class="proj-meta">Graduation team project · team lead · <a href="https://github.com/aa9800/travel-planner">aa9800/travel-planner</a></p>
-    </header>
-    <div class="plates">
-      <figure style="--ar:1440/900"><img src="img/tripflow-home.jpg" width="1440" height="900" alt="TripFlow home page in English showing the hero banner, four-step flow from video extraction to sharing, and the language toggle" loading="lazy"></figure>
-      <figure style="--ar:1440/900"><img src="img/tripflow-extractor.jpg" width="1440" height="900" alt="TripFlow place extractor after analyzing a Tokyo Shibuya YouTube video: eight places found, the first few listed with addresses, and the analysis history" loading="lazy"></figure>
-    </div>
-    <p class="caption">Home screen and the place extractor on a Japan travel video example, captured in the local dev environment with a free-tier map key.</p>
-    <div class="plates">
-      <figure style="--ar:1440/1150"><img src="img/tripflow-planner.jpg" width="1440" height="1150" alt="TripFlow planner for a two-day Seoul trip with day 1 selected: six ordered stops, walking times between them, and a schematic route map with total distance and travel time" loading="lazy"></figure>
-    </div>
-    <p class="caption">Day-by-day planner captured in the local dev environment without an external map key, so the live map is replaced by a schematic route view.</p>
-    <div class="body">
-      <div class="lede">
+    <article class="project compact" id="tripflow" aria-labelledby="h-tripflow">
+      <figure class="shot" style="--ar:1440/1150">
+        <a href="img/tripflow-planner.jpg" aria-label="Open the TripFlow planner screenshot at full size"><img src="img/tripflow-planner.jpg" width="1440" height="1150" alt="TripFlow planner for a two-day Seoul trip with day 1 selected: six ordered stops, walking times between them, and a schematic route map with total distance" loading="lazy"></a>
+        <figcaption>Day-by-day planner captured in the local dev environment without an external map key, so the live map is replaced by a schematic route view.</figcaption>
+      </figure>
+      <div class="text">
+        <header class="proj-head">
+          <div class="proj-title"><span class="num" aria-hidden="true">05</span><h3 id="h-tripflow">TripFlow</h3></div>
+          <p class="proj-meta">Graduation team project · team lead · 2026 solo public rework</p>
+        </header>
         <p>Turn the places in a YouTube travel video into a day-by-day, map-checked trip plan. Paste a YouTube link to pull place candidates from its subtitles (<code>yt-dlp</code>, rule-based parsing with optional Gemini) and verify them on Kakao Maps in Korea or Google Maps abroad. You place the verified spots onto days yourself—the video step stops at place candidates rather than auto-generating a full itinerary—then check per-day routes, leg travel times and distances on the map, and share or copy itineraries in the community.</p>
         <p class="part"><span>My part</span> I was team lead for this small university graduation project, where coding ownership wasn't strictly split, and led planning and the content and UX design. In 2026 I took it over solo for a public release (security fixes and tests, one-command Docker setup, Korean/English switching, a full redesign and daily API caps). For that rework, AI coding tools (Claude Code, agy) wrote the code; I set the direction and reviewed every change.</p>
+        <ul class="points">
+          <li>Kakao Maps (Korea) · Google Maps (abroad)</li>
+          <li>React 18, TypeScript, Vite, Node.js/Express, MySQL 8, Redis 7, Docker Compose · KO/EN UI</li>
+        </ul>
+        <p class="links"><a href="https://github.com/aa9800/travel-planner">Code · aa9800/travel-planner</a></p>
       </div>
-      <dl class="spec">
-        <div><dt>Maps</dt><dd>Kakao Maps (Korea) · Google Maps (abroad)</dd></div>
-        <div><dt>Stack</dt><dd>React 18, TypeScript, Vite, Node.js/Express, MySQL 8, Redis 7, Docker Compose · KO/EN UI</dd></div>
-        <div><dt>Team</dt><dd>Graduation team project · team lead (2026 solo public rework)</dd></div>
-        <div><dt>Code</dt><dd><a href="https://github.com/aa9800/travel-planner">aa9800/travel-planner</a></dd></div>
-      </dl>
-    </div>
-  </article>
+    </article>
+
+    <article class="project mini" id="archive" aria-labelledby="h-archive">
+      <header class="proj-head">
+        <div class="proj-title"><span class="num" aria-hidden="true">06</span><h3 id="h-archive">Study Archive</h3></div>
+        <p class="proj-meta">Solo · React · TypeScript · Express</p>
+      </header>
+      <p>A personal coursework archive, running on my own coursework entries. Each entry keeps the problem, code, results and lessons in one place, and saving it commits and pushes the entry to GitHub through the local git CLI, so no token reaches the browser.</p>
+      <p class="links"><a href="https://github.com/aa9800/Mirea">Code · aa9800/Mirea</a></p>
+    </article>
+  </section>
 
   <footer class="close">
     <p class="ask">Write to me at <a href="mailto:a980000a@gmail.com">a980000a@gmail.com</a></p>
