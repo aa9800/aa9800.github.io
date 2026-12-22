@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haedong Yeo · Portfolio</title>
-<meta name="description" content="Haedong Yeo builds computer vision systems for robots and edge devices and measures them on real hardware: LabKeeper, NPU On-Device and MechaDog, plus Sillage, TripFlow and Study Archive.">
+<meta name="description" content="Haedong Yeo builds robot simulations in Isaac Sim and vision systems for real robots, and measures both: LabKeeper, MechaDog and NPU On-Device, plus Sillage, TripFlow and Study Archive.">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://aa9800.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Haedong Yeo · Portfolio">
-<meta property="og:description" content="Computer vision on robots and edge devices, measured on real hardware: a Raspberry Pi 5 lab robot, a Hailo-8L NPU food detector and a quadruped patrol robot.">
+<meta property="og:description" content="Robot simulation in Isaac Sim and vision on real robots: a lab robot with an Isaac Sim twin, a quadruped patrol robot with LiDAR and ROS 2, and a Hailo-8L NPU detector.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aa9800.github.io/">
 <meta property="og:image" content="https://aa9800.github.io/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Haedong Yeo: computer vision on robots and edge devices, with screenshots of LabKeeper, NPU On-Device and MechaDog">
+<meta property="og:image:alt" content="Haedong Yeo: robot simulation in Isaac Sim and vision on real robots, with screenshots of LabKeeper, NPU On-Device and MechaDog">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -26,21 +26,21 @@
 <header class="rail">
   <div class="id">
     <h1>Haedong Yeo</h1>
-    <p class="claim">I build computer vision systems for robots and edge devices, then measure how they perform on real hardware.</p>
+    <p class="claim">I build robot simulations in Isaac Sim and vision systems for real robots, and I measure both.</p>
     <p class="who">B.S. in Biotechnology with a double major in Computer Engineering, Konkuk University GLOCAL Campus, 2026.</p>
-    <p class="who ko" lang="ko">생명공학과 컴퓨터공학을 전공했고, 로봇과 엣지 기기에 비전 시스템을 올리고 실제 하드웨어에서 측정합니다.</p>
+    <p class="who ko" lang="ko">Isaac Sim으로 로봇 시뮬레이션을 만들고, 실제 로봇과 엣지 기기에 비전 시스템을 올립니다. 두 쪽 모두 수치로 확인합니다.</p>
   </div>
 
   <details class="toc" open>
     <summary>All projects</summary>
     <nav class="index" aria-label="Projects">
       <p class="group">Selected work</p>
-      <a href="#labkeeper"><span class="name">LabKeeper</span><span class="role">vision · robot software</span></a>
+      <a href="#labkeeper"><span class="name">LabKeeper</span><span class="role">Isaac Sim · robot</span></a>
+      <a href="#mechadog"><span class="name">MechaDog</span><span class="role">LiDAR · ROS 2</span></a>
       <a href="#npu"><span class="name">NPU On-Device</span><span class="role">training · NPU deploy</span></a>
-      <a href="#mechadog"><span class="name">MechaDog</span><span class="role">patrol · LiDAR</span></a>
       <p class="group">Also built</p>
       <a href="#sillage"><span class="name">Sillage</span><span class="role">solo</span></a>
-      <a href="#tripflow"><span class="name">TripFlow</span><span class="role">team lead</span></a>
+      <a href="#tripflow"><span class="name">TripFlow</span><span class="role">graduation project</span></a>
       <a href="#archive"><span class="name">Study Archive</span><span class="role">solo</span></a>
     </nav>
   </details>
@@ -58,28 +58,59 @@
         <span class="num" aria-hidden="true">01</span>
         <h2 id="h-labkeeper">LabKeeper</h2>
       </div>
-      <p class="proj-meta">Team of two · Raspberry Pi 5 · YOLO11n · Isaac Sim · Supabase</p>
+      <p class="proj-meta">Team of two · Isaac Sim · OpenUSD · Raspberry Pi 5 · YOLO11n</p>
     </header>
     <div class="lede">
-      <p>A Raspberry Pi 5 robot for biotech labs that handle hazardous materials. It tracks equipment loans and stock and watches for night-time safety events, while an administrator follows it on a digital twin of the lab.</p>
-      <p class="part"><span>My part</span> Robot software on the Pi, edge vision, the Isaac Sim digital twin and virtual lab, admin and safety features, Supabase backend. My teammate built the first web frontend: rentals, inventory, chatbot and notifications.</p>
+      <p>A lab robot that exists twice: a Raspberry Pi 5 robot for biotech labs that handle hazardous materials, and the same robot in an Isaac Sim model of a lab. The web console can switch between the two and drive, turn the camera and scan QR codes with the same controls.</p>
+      <p class="part"><span>My part</span> The Isaac Sim lab scene and simulated robot, the robot software on the Pi, edge vision, admin and safety features, and the Supabase backend. My teammate built the first web frontend: rentals, inventory, chatbot and notifications. AI coding tools (Claude) helped write the code.</p>
     </div>
     <dl class="facts">
-      <div><dt>25.6 FPS</dt><dd>Measured: YOLO11n on NCNN, 10 lab items + person, on the Pi 5 at 320 input, 2 threads</dd></div>
-      <div><dt>10 FPS</dt><dd>The rate I run the detector at, to leave thermal headroom on the Pi</dd></div>
-      <div><dt>81%</dt><dd>of the surviving lines are mine, by <code>git blame</code></dd></div>
+      <div><dt>14 × 26 m</dt><dd>Virtual lab, nine zones plus the entrance, generated as a USD scene from Python with collision shapes</dd></div>
+      <div><dt>23 points</dt><dd>Patrol route in Isaac Sim. A headless test drives one full lap and fails if the robot ends more than 0.30 m from its start</dd></div>
+      <div><dt>25.6 FPS</dt><dd>On the real robot: an earlier 11-class YOLO11n on NCNN, Pi 5, 320 input, 2 threads</dd></div>
     </dl>
     <figure class="shot" style="--ar:1360/946">
       <a href="img/labkeeper-twin.jpg" aria-label="Open the digital twin screenshot at full size"><img src="img/labkeeper-twin.jpg" width="1360" height="946" alt="LabKeeper digital twin: top view of the virtual lab with storage stations and the robot; a selected reagent shows its stock, expiry, Isaac Sim coordinates, robot stop coordinates and USD prim"></a>
-      <figcaption>Digital twin with a reagent selected: storage location code, Isaac Sim coordinates and robot stop coordinates. The LIVE badges name the data source the page is wired to; here a local mock served sample inventory from the repo seed files, robot offline.</figcaption>
+      <figcaption>Web map of the Isaac Sim lab with a reagent selected: storage location code, Isaac Sim coordinates, robot stop coordinates and USD prim. The LIVE badges name the data source the page is wired to; here a local mock served sample inventory from the repo seed files, robot offline.</figcaption>
     </figure>
-    <p class="links"><a href="https://github.com/aa9800/LabBot">Code · aa9800/LabBot</a></p>
+    <p class="links"><a href="https://github.com/aa9800/LabBot/tree/main/robot-sim/isaac_project">Isaac Sim project</a> <a href="https://github.com/aa9800/LabBot">Code · aa9800/LabBot</a></p>
+  </article>
+
+  <article class="project" id="mechadog" aria-labelledby="h-mechadog">
+    <header class="proj-head">
+      <div class="proj-title">
+        <span class="num" aria-hidden="true">02</span>
+        <h2 id="h-mechadog">MechaDog</h2>
+      </div>
+      <p class="proj-meta">Team of three · quadruped patrol robot · LD19 LiDAR · ROS 2 · ESP32</p>
+    </header>
+    <div class="lede">
+      <p>One quadruped robot that runs either a night-guard patrol (confirm, authenticate, alarm) or a factory-safety patrol (fallen people, fallen objects, blocked aisles). A person confirms and clears alarms on the control screen and can stop it at any time.</p>
+      <p class="part"><span>My part</span> LiDAR integration: the LD19 relay firmware in C++ on an ESP32, mount-angle calibration, the bridge that returns the ROS 2 map pose to the patrol host, and a tool that turns the LiDAR map into collision walls for Isaac Sim. Also dashboard integration, patrol logic and the Korean voice assistant. AI coding tools helped write the code; I was responsible for the LiDAR design, integration and tests on the real robot.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>~6 min</dt><dd>Full 4-zone demo route in the field run on 2026-10-06</dd></div>
+      <div><dt>600 ms</dt><dd>The fail-safe latches after this long without a valid command on the 10 Hz command link</dd></div>
+      <div><dt>242 → 61</dt><dd>Occupied LiDAR map cells merged into wall prims when the map is exported to USD for Isaac Sim</dd></div>
+    </dl>
+    <div class="pair">
+      <figure class="shot tall" style="--ar:608/804">
+        <a href="img/mechadog-robot.jpg" aria-label="Open the robot photo at full size"><img src="img/mechadog-robot.jpg" width="608" height="804" alt="The yellow quadruped robot walking its taped patrol route" loading="lazy"></a>
+        <figcaption>The robot on its demo route, a frame from the team's 3-minute demo video.</figcaption>
+      </figure>
+      <figure class="shot" style="--ar:1440/900">
+        <a href="img/mechadog-twin.jpg" aria-label="Open the control dashboard screenshot at full size"><img src="img/mechadog-twin.jpg" width="1440" height="900" alt="MechaDog control dashboard in 3D: an isometric factory floor with two robots, a check-needed marker and a patrol route" loading="lazy"></a>
+        <figcaption>Control dashboard in its 3D view, shown with the built-in example scene and no robot connected.</figcaption>
+      </figure>
+    </div>
+    <p class="caveat">Position accuracy was not measured separately. The exported walls are one LiDAR plane extruded upward, so their height is not a measurement.</p>
+    <p class="links"><a href="https://github.com/PJW-1/mechadog/releases/tag/demo-final">Demo video · 3 min</a> <a href="https://github.com/aa9800/mechadog">Code · aa9800/mechadog</a></p>
   </article>
 
   <article class="project" id="npu" aria-labelledby="h-npu">
     <header class="proj-head">
       <div class="proj-title">
-        <span class="num" aria-hidden="true">02</span>
+        <span class="num" aria-hidden="true">03</span>
         <h2 id="h-npu">NPU On-Device</h2>
       </div>
       <p class="proj-meta">Team of three · food Pi · Raspberry Pi 5 · Hailo-8L · YOLOv8s</p>
@@ -103,36 +134,6 @@
       <figcaption>The team's system. My part is the food-recognition Pi.</figcaption>
     </figure>
     <p class="links"><a href="https://github.com/aa9800/npu-on-device">Code · aa9800/npu-on-device</a></p>
-  </article>
-
-  <article class="project" id="mechadog" aria-labelledby="h-mechadog">
-    <header class="proj-head">
-      <div class="proj-title">
-        <span class="num" aria-hidden="true">03</span>
-        <h2 id="h-mechadog">MechaDog</h2>
-      </div>
-      <p class="proj-meta">Team of three · quadruped patrol robot · FastAPI · WebSocket · LD19 LiDAR</p>
-    </header>
-    <div class="lede">
-      <p>One quadruped robot that runs either a night-guard patrol (confirm, authenticate, alarm) or a factory-safety patrol (fallen people, fallen objects, blocked aisles). A person confirms and clears alarms on the control screen and can stop it at any time.</p>
-      <p class="part"><span>My part</span> FastAPI and WebSocket control dashboard integration, LiDAR integration (LD19 relay firmware, mount-angle calibration, navigation), autonomous patrol logic, Korean voice assistant.</p>
-    </div>
-    <dl class="facts">
-      <div><dt>~6 min</dt><dd>Full 4-zone demo route in the field run on 2026-10-06</dd></div>
-      <div><dt>600 ms</dt><dd>The fail-safe latches after this long without a valid command on the 10 Hz command link</dd></div>
-      <div><dt>127</dt><dd>of the team's 501 pull requests are mine</dd></div>
-    </dl>
-    <div class="pair">
-      <figure class="shot tall" style="--ar:608/804">
-        <a href="img/mechadog-robot.jpg" aria-label="Open the robot photo at full size"><img src="img/mechadog-robot.jpg" width="608" height="804" alt="The yellow quadruped robot walking its taped patrol route" loading="lazy"></a>
-        <figcaption>The robot on its demo route, a frame from the team's 3-minute demo video.</figcaption>
-      </figure>
-      <figure class="shot" style="--ar:1440/900">
-        <a href="img/mechadog-twin.jpg" aria-label="Open the control dashboard screenshot at full size"><img src="img/mechadog-twin.jpg" width="1440" height="900" alt="MechaDog control dashboard in 3D: an isometric factory floor with two robots, a check-needed marker and a patrol route" loading="lazy"></a>
-        <figcaption>Control dashboard in its 3D view, shown with the built-in example scene and no robot connected.</figcaption>
-      </figure>
-    </div>
-    <p class="links"><a href="https://github.com/PJW-1/mechadog/releases/tag/demo-final">Demo video · 3 min</a> <a href="https://github.com/aa9800/mechadog">Code · aa9800/mechadog</a></p>
   </article>
 
   <section class="also" aria-labelledby="h-also">
@@ -166,10 +167,10 @@
       <div class="text">
         <header class="proj-head">
           <div class="proj-title"><span class="num" aria-hidden="true">05</span><h3 id="h-tripflow">TripFlow</h3></div>
-          <p class="proj-meta">Graduation team project · team lead · 2026 solo public rework</p>
+          <p class="proj-meta">Graduation project · React · Express · MySQL</p>
         </header>
-        <p>Turn the places in a YouTube travel video into a day-by-day, map-checked trip plan. Paste a YouTube link to pull place candidates from its subtitles (<code>yt-dlp</code>, rule-based parsing with optional Gemini) and verify them on Kakao Maps in Korea or Google Maps abroad. You place the verified spots onto days yourself—the video step stops at place candidates rather than auto-generating a full itinerary—then check per-day routes, leg travel times and distances on the map, and share or copy itineraries in the community.</p>
-        <p class="part"><span>My part</span> I was team lead for this small university graduation project, where coding ownership wasn't strictly split, and led planning and the content and UX design. In 2026 I took it over solo for a public release (security fixes and tests, one-command Docker setup, Korean/English switching, a full redesign and daily API caps). For that rework, AI coding tools (Claude Code, agy) wrote the code; I set the direction and reviewed every change.</p>
+        <p>Turns the places in a YouTube travel video into a day-by-day trip plan. It pulls place candidates from the subtitles, checks them on Kakao Maps or Google Maps, and shows each day's route with travel times once you arrange the places yourself.</p>
+        <p class="part"><span>My part</span> I planned and built it myself, with a little help from a friend, using AI coding tools (Claude Code and agy) along the way.</p>
         <ul class="points">
           <li>Kakao Maps (Korea) · Google Maps (abroad)</li>
           <li>React 18, TypeScript, Vite, Node.js/Express, MySQL 8, Redis 7, Docker Compose · KO/EN UI</li>
@@ -190,7 +191,7 @@
 
   <footer class="close">
     <p class="ask">Write to me at <a href="mailto:a980000a@gmail.com">a980000a@gmail.com</a></p>
-    <p class="small"><a href="https://github.com/aa9800">GitHub</a> <a href="/rclone-client.html">rclone client</a> <a href="/privacy.html">Privacy</a></p>
+    <p class="small"><a href="https://github.com/aa9800">GitHub</a> <a href="/privacy.html">Privacy</a></p>
   </footer>
 </main>
 </div>
