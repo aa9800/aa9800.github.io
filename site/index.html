@@ -28,7 +28,7 @@
     <h1>Haedong Yeo</h1>
     <p class="claim">I build robot simulations in Isaac Sim and vision systems for real robots, and I measure both.</p>
     <p class="who">B.S. in Biotechnology with a double major in Computer Engineering, Konkuk University GLOCAL Campus, 2026.</p>
-    <p class="who ko" lang="ko">Isaac Sim으로 로봇 시뮬레이션을 만들고, 실제 로봇과 엣지 기기에 비전 시스템을 올립니다. 두 쪽 모두 수치로 확인합니다.</p>
+    <p class="who ko" lang="ko">Isaac Sim으로 로봇 시뮬레이션을 만들고, 실제 로봇과 엣지 기기에 비전 시스템을 올립니다. 시뮬레이션도 실물도 측정해서 확인합니다.</p>
   </div>
 
   <details class="toc" open>
@@ -61,17 +61,17 @@
       <p class="proj-meta">Team of two · Isaac Sim · OpenUSD · Raspberry Pi 5 · YOLO11n</p>
     </header>
     <div class="lede">
-      <p>A lab robot that exists twice: a Raspberry Pi 5 robot for biotech labs that handle hazardous materials, and the same robot in an Isaac Sim model of a lab. The web console can switch between the two and drive, turn the camera and scan QR codes with the same controls.</p>
-      <p class="part"><span>My part</span> The Isaac Sim lab scene and simulated robot, the robot software on the Pi, edge vision, admin and safety features, and the Supabase backend. My teammate built the first web frontend: rentals, inventory, chatbot and notifications. AI coding tools (Claude) helped write the code.</p>
+      <p>A robot for biotech labs, built twice: once on a Raspberry Pi 5 and once in Isaac Sim. One web console can control either of them.</p>
+      <p class="part"><span>My part</span> The Isaac Sim lab and simulated robot, the software and vision on the real robot, and the backend. My teammate built the first web frontend. AI coding tools (Claude) helped write the code.</p>
     </div>
     <dl class="facts">
-      <div><dt>14 × 26 m</dt><dd>Virtual lab, nine zones plus the entrance, generated as a USD scene from Python with collision shapes</dd></div>
-      <div><dt>23 points</dt><dd>Patrol route in Isaac Sim. A headless test drives one full lap and fails if the robot ends more than 0.30 m from its start</dd></div>
-      <div><dt>25.6 FPS</dt><dd>On the real robot: an earlier 11-class YOLO11n on NCNN, Pi 5, 320 input, 2 threads</dd></div>
+      <div><dt>14 × 26 m</dt><dd>Virtual lab, built as a USD scene from Python</dd></div>
+      <div><dt>23 points</dt><dd>Patrol route in Isaac Sim, with a test that drives a full lap</dd></div>
+      <div><dt>25.6 FPS</dt><dd>Object detection on the Raspberry Pi 5, with an earlier YOLO11n model</dd></div>
     </dl>
     <figure class="shot" style="--ar:1360/946">
       <a href="img/labkeeper-twin.jpg" aria-label="Open the digital twin screenshot at full size"><img src="img/labkeeper-twin.jpg" width="1360" height="946" alt="LabKeeper digital twin: top view of the virtual lab with storage stations and the robot; a selected reagent shows its stock, expiry, Isaac Sim coordinates, robot stop coordinates and USD prim"></a>
-      <figcaption>Web map of the Isaac Sim lab with a reagent selected: storage location code, Isaac Sim coordinates, robot stop coordinates and USD prim. The LIVE badges name the data source the page is wired to; here a local mock served sample inventory from the repo seed files, robot offline.</figcaption>
+      <figcaption>Web map of the Isaac Sim lab with one reagent selected. The inventory is sample data, and the robot was offline despite the LIVE badges.</figcaption>
     </figure>
     <p class="links"><a href="https://github.com/aa9800/LabBot/tree/main/robot-sim/isaac_project">Isaac Sim project</a> <a href="https://github.com/aa9800/LabBot">Code · aa9800/LabBot</a></p>
   </article>
@@ -85,13 +85,13 @@
       <p class="proj-meta">Team of three · quadruped patrol robot · LD19 LiDAR · ROS 2 · ESP32</p>
     </header>
     <div class="lede">
-      <p>One quadruped robot that runs either a night-guard patrol (confirm, authenticate, alarm) or a factory-safety patrol (fallen people, fallen objects, blocked aisles). A person confirms and clears alarms on the control screen and can stop it at any time.</p>
-      <p class="part"><span>My part</span> LiDAR localization on a saved map and patrol route following, the LD19 relay firmware in C++ on an ESP32, mount-angle calibration, and a tool that turns the LiDAR map into collision walls for Isaac Sim. A teammate wrote the first version of mapping and localization. Also dashboard integration and the Korean voice assistant. AI coding tools helped write the code; I was responsible for the LiDAR design, integration and tests on the real robot.</p>
+      <p>A four-legged patrol robot that works either as a night guard or as a factory safety checker. A person confirms alarms on the control screen and can stop the robot at any time. Our team won the Excellence Award (우수상) at the final showcase of a youth Physical AI work-experience program in December 2026.</p>
+      <p class="part"><span>My part</span> Finding the robot's position on a LiDAR map and following the patrol route, the C++ firmware that sends LiDAR scans over Wi-Fi, and a tool that turns the map into walls in Isaac Sim. A teammate wrote the first version of mapping and localization. I also worked on the dashboard and the Korean voice assistant. AI coding tools helped write the code; I was responsible for the LiDAR design, integration and tests on the real robot.</p>
     </div>
     <dl class="facts">
-      <div><dt>~6 min</dt><dd>Full 4-zone demo route in the field run on 2026-10-06</dd></div>
-      <div><dt>600 ms</dt><dd>The fail-safe latches after this long without a valid command on the 10 Hz command link</dd></div>
-      <div><dt>242 → 61</dt><dd>Occupied LiDAR map cells merged into wall prims when the map is exported to USD for Isaac Sim</dd></div>
+      <div><dt>~6 min</dt><dd>Full patrol of four zones in the team's field demo</dd></div>
+      <div><dt>600 ms</dt><dd>The robot stops itself after this long without a valid command</dd></div>
+      <div><dt>242 → 61</dt><dd>LiDAR map cells merged into fewer wall pieces for Isaac Sim</dd></div>
     </dl>
     <div class="pair">
       <figure class="shot tall" style="--ar:608/804">
@@ -103,7 +103,7 @@
         <figcaption>Control dashboard in its 3D view, shown with the built-in example scene and no robot connected.</figcaption>
       </figure>
     </div>
-    <p class="caveat">Position accuracy was not measured separately. The exported walls are one LiDAR plane extruded upward, so their height is not a measurement.</p>
+    <p class="caveat">We did not measure position accuracy separately, and the wall height in Isaac Sim is not a measured value.</p>
     <p class="links"><a href="https://github.com/PJW-1/mechadog/releases/tag/demo-final">Demo video · 3 min</a> <a href="https://github.com/aa9800/mechadog">Code · aa9800/mechadog</a></p>
   </article>
 
