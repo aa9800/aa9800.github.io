@@ -4,150 +4,250 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haedong Yeo · Portfolio</title>
-<meta name="description" content="Haedong Yeo builds robot simulations in Isaac Sim and vision systems for real robots, and measures both: LabKeeper, MechaDog and NPU On-Device, plus Sillage, TripFlow and Study Archive.">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="Haedong Yeo builds patrol robots, on real hardware and in Isaac Sim, and AI that runs on small devices: MechaDog, LabKeeper, TripFlow and NPU On-Device, plus Sillage and Study Archive.">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://aa9800.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Haedong Yeo · Portfolio">
-<meta property="og:description" content="Robot simulation in Isaac Sim and vision on real robots: a lab robot with an Isaac Sim twin, a quadruped patrol robot with LiDAR and ROS 2, and a Hailo-8L NPU detector.">
+<meta property="og:description" content="An award-winning LiDAR patrol robot, a lab robot with an Isaac Sim twin, an AI travel planner, and food recognition on a Hailo-8L NPU.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aa9800.github.io/">
 <meta property="og:image" content="https://aa9800.github.io/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Haedong Yeo: robot simulation in Isaac Sim and vision on real robots, with screenshots of LabKeeper, NPU On-Device and MechaDog">
+<meta property="og:image:alt" content="Haedong Yeo: patrol robots and AI on small devices, with a photo of the four-legged MechaDog robot and its LiDAR patrol map">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
-<div class="layout">
-<header class="rail">
-  <div class="id">
-    <h1>Haedong Yeo</h1>
-    <p class="claim">I build robot simulations in Isaac Sim and vision systems for real robots, and I measure both.</p>
+<header class="top">
+  <h1>Haedong Yeo</h1>
+  <p class="reach"><a href="https://github.com/aa9800">GitHub</a> <a href="mailto:a980000a@gmail.com">Email</a></p>
+  <div class="intro">
+    <p class="claim">I build patrol robots, on real hardware and in Isaac Sim, and AI that runs on small devices.</p>
+    <p class="who" lang="ko">실제 로봇과 Isaac Sim에서 순찰 로봇을 만들고, 작은 기기에서 돌아가는 AI를 만듭니다. 만든 것은 측정해서 확인합니다.</p>
     <p class="who">B.S. in Biotechnology with a double major in Computer Engineering, Konkuk University GLOCAL Campus, 2026.</p>
-    <p class="who ko" lang="ko">Isaac Sim으로 로봇 시뮬레이션을 만들고, 실제 로봇과 엣지 기기에 비전 시스템을 올립니다. 시뮬레이션도 실물도 측정해서 확인합니다.</p>
-  </div>
-
-  <details class="toc" open>
-    <summary>All projects</summary>
     <nav class="index" aria-label="Projects">
-      <p class="group">Selected work</p>
-      <a href="#labkeeper"><span class="name">LabKeeper</span><span class="role">Isaac Sim · robot</span></a>
-      <a href="#mechadog"><span class="name">MechaDog</span><span class="role">LiDAR · ROS 2</span></a>
-      <a href="#npu"><span class="name">NPU On-Device</span><span class="role">training · NPU deploy</span></a>
-      <p class="group">Also built</p>
-      <a href="#sillage"><span class="name">Sillage</span><span class="role">solo</span></a>
-      <a href="#tripflow"><span class="name">TripFlow</span><span class="role">graduation project</span></a>
-      <a href="#archive"><span class="name">Study Archive</span><span class="role">solo</span></a>
+      <a href="#mechadog"><b>MechaDog</b> <span>Four-legged patrol robot with LiDAR. Excellence Award (우수상)</span></a>
+      <a href="#labkeeper"><b>LabKeeper</b> <span>Lab robot, real and in Isaac Sim</span></a>
+      <a href="#tripflow"><b>TripFlow</b> <span>AI finds places in travel videos and plans the days</span></a>
+      <a href="#npu"><b>NPU On-Device</b> <span>Food recognition on a Raspberry Pi with an NPU</span></a>
+      <a href="#sillage"><b>Sillage</b> <span>Perfume blending with an AI guide</span></a>
+      <a href="#archive"><b>Study Archive</b> <span>Coursework saved straight to GitHub</span></a>
     </nav>
-  </details>
-
-  <div class="contact">
-    <a href="mailto:a980000a@gmail.com">a980000a@gmail.com</a>
-    <a href="https://github.com/aa9800">github.com/aa9800</a>
   </div>
+  <figure class="robot">
+    <img src="img/mechadog-robot.jpg" width="608" height="804" alt="The yellow four-legged MechaDog robot, with its LiDAR and camera mounted, walking along tape lines on a wooden floor">
+    <figcaption>MechaDog on its demo route. Our team won the Excellence Award (<span class="nb">우수상</span>) at the final showcase of a youth Physical AI work-experience program in December 2026.</figcaption>
+  </figure>
 </header>
 
 <main id="work">
-  <article class="project" id="labkeeper" aria-labelledby="h-labkeeper">
-    <header class="proj-head">
-      <div class="proj-title">
-        <span class="num" aria-hidden="true">01</span>
-        <h2 id="h-labkeeper">LabKeeper</h2>
-      </div>
-      <p class="proj-meta">Team of two · Isaac Sim · OpenUSD · Raspberry Pi 5 · YOLO11n</p>
-    </header>
-    <div class="lede">
-      <p>A robot for biotech labs, built twice: once on a Raspberry Pi 5 and once in Isaac Sim. One web console can control either of them.</p>
-      <p class="part"><span>My part</span> The Isaac Sim lab and simulated robot, the software and vision on the real robot, and the backend. My teammate built the first web frontend. AI coding tools (Claude) helped write the code.</p>
-    </div>
-    <dl class="facts">
-      <div><dt>14 × 26 m</dt><dd>Virtual lab, built as a USD scene from Python</dd></div>
-      <div><dt>23 points</dt><dd>Patrol route in Isaac Sim, with a test that drives a full lap</dd></div>
-      <div><dt>25.6 FPS</dt><dd>Object detection on the Raspberry Pi 5, with an earlier YOLO11n model</dd></div>
-    </dl>
-    <figure class="shot" style="--ar:1360/946">
-      <a href="img/labkeeper-twin.jpg" aria-label="Open the digital twin screenshot at full size"><img src="img/labkeeper-twin.jpg" width="1360" height="946" alt="LabKeeper digital twin: top view of the virtual lab with storage stations and the robot; a selected reagent shows its stock, expiry, Isaac Sim coordinates, robot stop coordinates and USD prim"></a>
-      <figcaption>Web map of the Isaac Sim lab with one reagent selected. The inventory is sample data, and the robot was offline despite the LIVE badges.</figcaption>
-    </figure>
-    <p class="links"><a href="https://github.com/aa9800/LabBot/tree/main/robot-sim/isaac_project">Isaac Sim project</a> <a href="https://github.com/aa9800/LabBot">Code · aa9800/LabBot</a></p>
-  </article>
-
   <article class="project" id="mechadog" aria-labelledby="h-mechadog">
     <header class="proj-head">
-      <div class="proj-title">
-        <span class="num" aria-hidden="true">02</span>
-        <h2 id="h-mechadog">MechaDog</h2>
-      </div>
-      <p class="proj-meta">Team of three · quadruped patrol robot · LD19 LiDAR · ROS 2 · ESP32</p>
+      <h2 id="h-mechadog">MechaDog</h2>
+      <p class="proj-meta">Team of three, quadruped robot, LD19 LiDAR, ROS 2, ESP32</p>
     </header>
-    <div class="lede">
-      <p>A four-legged patrol robot that works either as a night guard or as a factory safety checker. A person confirms alarms on the control screen and can stop the robot at any time. Our team won the Excellence Award (우수상) at the final showcase of a youth Physical AI work-experience program in December 2026.</p>
-      <p class="part"><span>My part</span> Finding the robot's position on a LiDAR map and following the patrol route, the C++ firmware that sends LiDAR scans over Wi-Fi, and a tool that turns the map into walls in Isaac Sim. A teammate wrote the first version of mapping and localization. I also worked on the dashboard and the Korean voice assistant. AI coding tools helped write the code; I was responsible for the LiDAR design, integration and tests on the real robot.</p>
+    <p class="lede">A four-legged robot that walks an indoor patrol route by itself, as a night guard or a factory safety checker. I worked on how it finds its position with LiDAR and follows its route.</p>
+    <div class="pair">
+      <figure class="shot">
+        <a href="img/mechadog-map.svg" aria-label="Open full size: LiDAR map of the demo site"><img src="img/mechadog-map.svg" width="1688" height="1096" alt="LiDAR map of the demo site: walls in black and the patrol route in green from S through zones A, B, C and D and back" loading="lazy"></a>
+        <figcaption>The LiDAR map of our demo site with the saved patrol route: S, then zones A to D, and back.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/mechadog-twin.jpg" aria-label="Open full size: MechaDog control dashboard in 3D"><img src="img/mechadog-twin.jpg" width="1440" height="900" alt="MechaDog control dashboard in 3D: an isometric factory floor with two robots, a check-needed marker and a patrol route" loading="lazy"></a>
+        <figcaption>Control dashboard, shown with its built-in example scene and no robot connected.</figcaption>
+      </figure>
     </div>
     <dl class="facts">
-      <div><dt>~6 min</dt><dd>Full patrol of four zones in the team's field demo</dd></div>
+      <div><dt>~6 min</dt><dd>One full patrol of all four zones by the real robot, on October 6, 2026</dd></div>
       <div><dt>600 ms</dt><dd>The robot stops itself after this long without a valid command</dd></div>
       <div><dt>242 → 61</dt><dd>LiDAR map cells merged into fewer wall pieces for Isaac Sim</dd></div>
     </dl>
-    <div class="pair">
-      <figure class="shot tall" style="--ar:608/804">
-        <a href="img/mechadog-robot.jpg" aria-label="Open the robot photo at full size"><img src="img/mechadog-robot.jpg" width="608" height="804" alt="The yellow quadruped robot walking its taped patrol route" loading="lazy"></a>
-        <figcaption>The robot on its demo route, a frame from the team's 3-minute demo video.</figcaption>
+    <p class="links"><a href="https://github.com/PJW-1/mechadog/releases/tag/demo-final">Watch the 3-minute demo</a> <a href="https://github.com/aa9800/mechadog">Code on GitHub: aa9800/mechadog</a></p>
+    <details class="more">
+      <summary>My part and details<span class="vh"> of MechaDog</span></summary>
+      <div class="more-body">
+      <ul>
+        <li>LiDAR localization on the saved map and patrol route following. A teammate wrote the first version of mapping and localization.</li>
+        <li>C++ firmware on an ESP32 that sends LiDAR scans over Wi-Fi.</li>
+        <li>A tool that turns the LiDAR map into walls in Isaac Sim.</li>
+        <li>Parts of the control dashboard and the Korean voice assistant.</li>
+      </ul>
+      <p>AI coding tools helped write the code; I was responsible for the LiDAR design, integration and tests on the real robot.</p>
+      <p>A person confirms alarms on the control screen and can stop the robot at any time. We did not measure position accuracy separately, and the wall height in Isaac Sim is not a measured value.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="project" id="labkeeper" aria-labelledby="h-labkeeper">
+    <header class="proj-head">
+      <h2 id="h-labkeeper">LabKeeper</h2>
+      <p class="proj-meta">Team of two, Isaac Sim, OpenUSD, Raspberry Pi 5, YOLO11n</p>
+    </header>
+    <p class="lede">A robot for biotech labs, built twice: once on a Raspberry Pi 5 and once in Isaac Sim. One web console can control either of them. I built the simulation, the robot software and the backend.</p>
+    <div class="split plan-first">
+      <figure class="lap" id="lap">
+  <div class="plan">
+    <img src="img/lab-plan.jpg" srcset="img/lab-plan-1320.jpg 1320w, img/lab-plan.jpg 2640w" sizes="(max-width: 900px) 100vw, (max-width: 1456px) 62vw, 880px" loading="lazy" width="2640" height="1430" alt="Top view of a biotech lab modelled in Isaac Sim, cut below the ceiling: an entrance room on the left, a wide central aisle between benches, and six storage and instrument rooms on the right">
+    <svg viewBox="0 0 2640 1430" aria-hidden="true">
+      <polyline class="route" points="1024,715 1024,715 1024,715 1024,715 1024,715 1022,715 1003,715 984,715 965,715 946,715 926,715 907,715 888,715 869,715 850,715 830,715 811,715 792,715 773,715 764,714 758,710 742,698 729,684 718,669 709,656 703,651 693,647 674,642 655,639 636,638 617,637 598,637 579,636 559,636 540,637 521,637 502,637 483,637 463,638 444,638 425,638 406,638 387,638 367,639 348,639 329,639 310,640 297,640 290,643 277,653 263,666 251,681 240,697 237,705 238,713 242,728 249,745 258,762 270,778 276,783 285,787 303,792 322,794 341,796 361,796 380,797 399,797 418,796 437,796 457,796 476,796 495,795 514,795 533,794 553,794 572,793 591,793 610,792 629,792 648,791 668,791 687,790 694,789 703,784 717,772 730,758 742,742 750,729 756,724 767,720 786,716 805,713 824,712 843,711 862,711 881,711 901,711 920,712 939,712 958,713 964,713 964,713 964,713 964,713 964,713 977,713 996,714 1016,715 1035,715 1054,715 1073,715 1092,715 1112,715 1131,715 1150,715 1169,715 1188,715 1208,715 1227,715 1246,715 1265,715 1284,715 1304,715 1323,715 1342,715 1361,715 1364,715 1364,715 1364,715 1364,715 1364,715 1380,715 1400,715 1411,714 1417,709 1420,702 1426,686 1429,667 1430,648 1431,628 1430,609 1430,590 1428,571 1426,552 1428,544 1434,539 1441,536 1460,531 1478,528 1498,527 1517,526 1536,526 1555,526 1574,527 1594,527 1613,528 1632,528 1651,529 1670,529 1690,530 1709,530 1728,531 1747,532 1766,532 1786,533 1805,534 1824,534 1843,535 1862,535 1882,535 1901,535 1920,535 1939,535 1958,535 1965,535 1965,535 1965,535 1965,535 1965,535 1978,535 1997,535 2016,535 2035,535 2054,535 2074,535 2093,535 2112,535 2131,535 2150,535 2170,535 2189,535 2205,535 2205,535 2205,535 2205,535 2205,535 2208,535 2227,535 2246,535 2266,535 2285,535 2304,535 2323,535 2342,535 2362,535 2381,535 2400,535 2419,535 2426,535 2426,535 2426,535 2426,535 2426,535 2438,535 2458,535 2471,536 2476,541 2479,548 2478,556 2474,572 2466,590 2458,607 2448,624 2438,640 2427,656 2419,668 2419,668 2419,668 2419,668 2419,668 2416,672 2405,687 2394,702 2392,709 2392,717 2396,735 2402,753 2410,770 2418,788 2428,804 2437,821 2447,838 2452,846 2452,846 2452,846 2452,846 2452,846 2457,854 2467,870 2475,883 2475,891 2471,897 2464,900 2450,904 2431,907 2412,908 2393,908 2374,907 2354,906 2335,904 2323,903 2323,903 2323,903 2323,903 2323,903 2316,902 2297,900 2278,897 2259,896 2240,894 2221,894 2201,894 2182,894 2163,894 2144,894 2125,894 2105,894 2086,894 2083,894 2083,894 2083,894 2083,894 2083,894 2067,894 2048,895 2029,895 2009,895 1990,895 1971,895 1952,895 1933,895 1913,895 1894,895 1875,895 1856,895 1837,895 1817,895 1798,895 1779,895 1760,895 1741,895 1721,895 1702,895 1683,895 1664,895 1645,895 1625,895 1606,895 1587,895 1568,895 1549,895 1529,895 1510,895 1491,895 1472,895 1453,895 1438,894 1432,890 1428,884 1423,870 1419,851 1418,832 1417,813 1417,794 1418,775 1418,773 1418,773 1418,773 1418,773 1418,773 1419,756 1421,736 1420,726 1416,720 1409,716 1393,712 1374,709 1355,707 1336,706 1317,706 1298,706 1278,706 1259,707 1240,708 1221,708 1202,709 1182,709 1163,710 1144,711 1125,711 1106,712 1086,713 1083,713 1083,713 1083,713 1083,713 1083,713 1067,713 1048,714 1040,714"/>
+      <polyline class="done" points=""/>
+      <g class="bot" transform="translate(1024 715)"><rect x="-44" y="-30" width="88" height="60" rx="8"/><rect class="deck" x="-32" y="-20" width="58" height="40" rx="4"/></g>
+    </svg>
+  </div>
+  <figcaption>
+    <p>The green line is where my simulated robot drove on one patrol lap of the lab I modelled. It stopped 0.16 m from where it started.</p>
+    <div class="controls" hidden>
+      <button type="button">Replay lap</button>
+      <input type="range" min="0" max="1000" value="1000" aria-label="Position in the lap">
+      <output>71.7 s</output>
+    </div>
+  </figcaption>
+</figure>
+      <dl class="facts">
+      <div><dt>14 × 26 m</dt><dd>Virtual lab, built as a USD scene from Python</dd></div>
+      <div><dt>0.16 m</dt><dd>Distance between start and stop after one simulated lap. The robot is moved by setting its position, so wheel slip and friction are not part of the test</dd></div>
+      <div><dt>25.6 FPS</dt><dd>Object detection on the Raspberry Pi 5, with an earlier YOLO11n model</dd></div>
+    </dl>
+    </div>
+    <p class="links"><a href="https://github.com/aa9800/LabBot/tree/main/robot-sim/isaac_project">Isaac Sim project</a> <a href="https://github.com/aa9800/LabBot">Code on GitHub: aa9800/LabBot</a></p>
+    <details class="more">
+      <summary>My part and details<span class="vh"> of LabKeeper</span></summary>
+      <div class="more-body">
+      <ul>
+        <li>The Isaac Sim lab and the simulated robot.</li>
+        <li>The software and vision on the real robot.</li>
+        <li>The backend. My teammate built the first web frontend.</li>
+      </ul>
+      <p>AI coding tools (Claude) helped write the code.</p>
+      <div class="pair">
+      <figure class="shot">
+        <a href="img/labkeeper-sim.jpg" aria-label="Open full size: Isaac Sim render of the virtual lab"><img src="img/labkeeper-sim.jpg" width="1600" height="900" alt="Isaac Sim render of the virtual lab: the small blue and green robot on a pale floor, with lab benches, a stool and glass partitions behind it" loading="lazy"></a>
+        <figcaption>The simulated robot in the lab, rendered in Isaac Sim.</figcaption>
       </figure>
-      <figure class="shot" style="--ar:1440/900">
-        <a href="img/mechadog-twin.jpg" aria-label="Open the control dashboard screenshot at full size"><img src="img/mechadog-twin.jpg" width="1440" height="900" alt="MechaDog control dashboard in 3D: an isometric factory floor with two robots, a check-needed marker and a patrol route" loading="lazy"></a>
-        <figcaption>Control dashboard in its 3D view, shown with the built-in example scene and no robot connected.</figcaption>
+      <figure class="shot">
+        <a href="img/labkeeper-twin.jpg" aria-label="Open full size: LabKeeper digital twin"><img src="img/labkeeper-twin.jpg" width="1360" height="946" alt="LabKeeper digital twin: top view of the virtual lab with storage stations and the robot; a selected reagent shows its stock, expiry, Isaac Sim coordinates, robot stop coordinates and USD prim" loading="lazy"></a>
+        <figcaption>Web map of the Isaac Sim lab with one reagent selected. The inventory is sample data, and the robot was offline despite the LIVE badges.</figcaption>
+      </figure>
+      </div>
+      </div>
+    </details>
+  </article>
+
+  <article class="project" id="tripflow" aria-labelledby="h-tripflow">
+    <header class="proj-head">
+      <h2 id="h-tripflow">TripFlow</h2>
+      <p class="proj-meta">Graduation project, Gemini, route optimization, React, Express, MySQL</p>
+    </header>
+    <p class="lede">Paste a YouTube travel video, and AI picks out the places it mentions. An optimizer then puts your chosen places in an order that works for each day.</p>
+    <div class="split">
+      <div>
+        <ol class="steps">
+          <li><strong>Read.</strong> The app fetches the video's subtitles.</li>
+          <li><strong>Pick places with AI.</strong> Gemini and my own text rules each list the places. Without a Gemini key, the rules work alone.</li>
+          <li><strong>Check.</strong> Every place is looked up on Kakao Maps in Korea or Google Maps abroad. Places that cannot be found cannot be saved.</li>
+          <li><strong>Optimize.</strong> You choose the places. Local search with simulated annealing then weighs travel time, meal times, opening hours and walking distance.</li>
+        </ol>
+        <dl class="facts">
+      <div><dt>10 of 10</dt><dd>Test videos where my rebuilt text rules found more of the right places than the old ones. Gemini was not part of this test</dd></div>
+      <div><dt>225 → 16</dt><dd>Restaurant stops placed back to back over 180 generated Seoul trips, old optimizer against new</dd></div>
+    </dl>
+      </div>
+      <figure class="shot">
+        <a href="img/tripflow-planner.jpg" aria-label="Open full size: TripFlow planner for a two-day Seoul trip with day 1 selected"><img src="img/tripflow-planner.jpg" width="1440" height="1150" alt="TripFlow planner for a two-day Seoul trip with day 1 selected: six ordered stops, walking times between them, and a schematic route map with total distance" loading="lazy"></a>
+        <figcaption>The day planner on my development setup. Without a map key, it draws a simple route instead of the live map.</figcaption>
       </figure>
     </div>
-    <p class="caveat">We did not measure position accuracy separately, and the wall height in Isaac Sim is not a measured value.</p>
-    <p class="links"><a href="https://github.com/PJW-1/mechadog/releases/tag/demo-final">Demo video · 3 min</a> <a href="https://github.com/aa9800/mechadog">Code · aa9800/mechadog</a></p>
+    <p class="links"><a href="https://github.com/aa9800/travel-planner">Code on GitHub: aa9800/travel-planner</a></p>
+    <details class="more">
+      <summary>My part and details<span class="vh"> of TripFlow</span></summary>
+      <div class="more-body">
+      <p>I planned and built it myself, with a little help from a friend, using AI coding tools (Claude Code and agy) along the way.</p>
+      <ul>
+        <li>Exact place names are still hard for the rules alone: their average F1 score rose from 0.10 to 0.28.</li>
+        <li>Better meal times had a cost. In the same test a typical trip took about 10% more travel time, and 2% of stops were left out. I have adjusted the optimizer since then.</li>
+        <li>The tests and their limits are written up in the <a href="https://github.com/aa9800/travel-planner/blob/main/docs/experiments/2026-12-11_algorithm-comparison_result.md">place extraction report</a> and the <a href="https://github.com/aa9800/travel-planner/blob/main/docs/experiments/2026-12-11_realistic-itinerary_result.md">itinerary report</a>.</li>
+      </ul>
+      <p>Built with React 18, TypeScript, Vite, Node.js/Express, MySQL 8, Redis 7 and Docker Compose. The interface is in Korean and English.</p>
+      </div>
+    </details>
   </article>
 
   <article class="project" id="npu" aria-labelledby="h-npu">
     <header class="proj-head">
-      <div class="proj-title">
-        <span class="num" aria-hidden="true">03</span>
-        <h2 id="h-npu">NPU On-Device</h2>
-      </div>
-      <p class="proj-meta">Team of three · food Pi · Raspberry Pi 5 · Hailo-8L · YOLOv8s</p>
+      <h2 id="h-npu">NPU On-Device</h2>
+      <p class="proj-meta">Team of three, Raspberry Pi 5, Hailo-8L, YOLOv8s, ByteTrack</p>
     </header>
-    <div class="lede">
-      <p>A refrigerator assistant built by three students across three Raspberry Pi 5 boards (face, food, and server). My part is the food Pi with a Hailo-8L NPU: a top-down camera detects 15 kinds of produce, tracks each item and counts it in or out as it crosses the refrigerator opening.</p>
-      <p class="part"><span>My part</span> Data, training, ONNX export and INT8 HEF compile for the Hailo-8L, and the Pi app with ByteTrack and zone counting. Teammates built the face Pi and the server Pi.</p>
-    </div>
-    <dl class="facts">
-      <div><dt>18.7 ms</dt><dd>Detection per frame on the Hailo-8L NPU, against 391 ms on the same Pi 5's CPU</dd></div>
+    <p class="lede">A camera above the refrigerator recognizes 15 kinds of produce and counts each item in or out, all on a Raspberry Pi 5 with an NPU. This is my part of a three-board team system.</p>
+    <div class="split">
+      <figure class="chart speed">
+        <table>
+          <caption>Time to detect the food in one camera frame, on the same Raspberry Pi 5</caption>
+          <thead><tr><th scope="col">Processor</th><th scope="col">Time</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hailo-8L NPU</th><td><span class="bar" style="--v:18.7"></span><span class="v">18.7 ms</span></td></tr>
+            <tr><th scope="row">CPU</th><td><span class="bar cpu" style="--v:391"></span><span class="v">391 ms</span></td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <dl class="facts">
       <div><dt>30 FPS</dt><dd>The whole pipeline with the camera, tracking and in/out counting</dd></div>
-      <div><dt>58.8%</dt><dd>mAP50 of V5 on 1,017 held-out Open Images single-object photos covering 13 of the 15 classes, GPU FP32 before HEF compile (V4: 31.9% on the same set)</dd></div>
+      <div><dt>58.8%</dt><dd>Average detection score (mAP50) on test photos of 13 foods, up from 31.9%. Not yet tested in a real refrigerator</dd></div>
     </dl>
-    <p class="caveat">Not yet evaluated with real food in a real refrigerator. V5 also trained on Open Images train photos, so part of the gain over V4 comes from training on the same source.</p>
-    <figure class="shot" style="--ar:1440/900">
-      <a href="img/npu-v5-ap50.jpg" aria-label="Open the per-class AP50 chart at full size"><img src="img/npu-v5-ap50.jpg" width="1440" height="900" alt="Bar chart of V5 YOLOv8s per-class AP50 on the Open Images single-object test, from 25 for carrot to 75 for lemon" loading="lazy"></a>
-      <figcaption>Per-class AP50 of V5 on that test set, 13 classes (eggplant and onion are not in it).</figcaption>
+    </div>
+    <p class="links"><a href="https://github.com/aa9800/npu-on-device">Code on GitHub: aa9800/npu-on-device</a></p>
+    <details class="more">
+      <summary>My part and details<span class="vh"> of NPU On-Device</span></summary>
+      <div class="more-body">
+      <p>The full system runs on three Raspberry Pi 5 boards: face, food and server. I built the food Pi: data, training, ONNX export, INT8 HEF compile for the Hailo-8L, and the app with ByteTrack and zone counting. Teammates built the face Pi and the server Pi.</p>
+      <p>The 58.8% model (V5) also trained on Open Images train photos, so part of its gain over V4 comes from training on the same source as the test.</p>
+      <div class="results">
+    <figure class="chart">
+      <table>
+        <caption>How well the model finds each food (AP50, %)</caption>
+        <thead><tr><th scope="col">Food</th><th scope="col">AP50</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Lemon</th><td><span class="bar" style="--v:75"></span><span class="v">75</span></td></tr>
+          <tr><th scope="row">Banana</th><td><span class="bar" style="--v:74"></span><span class="v">74</span></td></tr>
+          <tr><th scope="row">Mushroom</th><td><span class="bar" style="--v:73"></span><span class="v">73</span></td></tr>
+          <tr><th scope="row">Apple</th><td><span class="bar" style="--v:71"></span><span class="v">71</span></td></tr>
+          <tr><th scope="row">Bell pepper</th><td><span class="bar" style="--v:70"></span><span class="v">70</span></td></tr>
+          <tr><th scope="row">Tomato</th><td><span class="bar" style="--v:68"></span><span class="v">68</span></td></tr>
+          <tr><th scope="row">Broccoli</th><td><span class="bar" style="--v:64"></span><span class="v">64</span></td></tr>
+          <tr><th scope="row">Cucumber</th><td><span class="bar" style="--v:61"></span><span class="v">61</span></td></tr>
+          <tr><th scope="row">Orange</th><td><span class="bar" style="--v:56"></span><span class="v">56</span></td></tr>
+          <tr><th scope="row">Cabbage</th><td><span class="bar" style="--v:55"></span><span class="v">55</span></td></tr>
+          <tr><th scope="row">Potato</th><td><span class="bar" style="--v:36"></span><span class="v">36</span></td></tr>
+          <tr><th scope="row">Strawberry</th><td><span class="bar" style="--v:34"></span><span class="v">34</span></td></tr>
+          <tr><th scope="row">Carrot</th><td><span class="bar" style="--v:25"></span><span class="v">25</span></td></tr>
+        </tbody>
+      </table>
+      <figcaption>V5 model on 1,017 Open Images photos of single items, run on a GPU before converting it for the NPU. Eggplant and onion are not in that photo set.</figcaption>
     </figure>
-    <figure class="shot narrow" style="--ar:1440/810">
-      <a href="img/npu-system.jpg" aria-label="Open the team system diagram at full size"><img src="img/npu-system.jpg" width="1440" height="810" alt="Team diagram: face recognition and food recognition feed a server Pi that finds the user, marks items O or X and suggests recipes on the refrigerator screen" loading="lazy"></a>
-      <figcaption>The team's system. My part is the food-recognition Pi.</figcaption>
-    </figure>
-    <p class="links"><a href="https://github.com/aa9800/npu-on-device">Code · aa9800/npu-on-device</a></p>
+    <figure class="shot">
+        <a href="img/npu-system.jpg" aria-label="Open full size: Team diagram"><img src="img/npu-system.jpg" width="1440" height="810" alt="Team diagram: face recognition and food recognition feed a server Pi that finds the user, marks items O or X and suggests recipes on the refrigerator screen" loading="lazy"></a>
+        <figcaption>The team's system. My part is the food-recognition Pi.</figcaption>
+      </figure>
+      </div>
+      </div>
+    </details>
   </article>
 
   <section class="also" aria-labelledby="h-also">
-    <h2 class="also-label" id="h-also">Also built</h2>
+    <h2 class="also-title" id="h-also">Also built</h2>
 
     <article class="project compact" id="sillage" aria-labelledby="h-sillage">
-      <figure class="shot" style="--ar:1440/900">
+      <figure class="shot">
         <a href="img/sillage-chat.jpg" aria-label="Open the Sillage chat screenshot at full size"><img src="img/sillage-chat.jpg" width="1440" height="900" alt="Sillage chat reading Seoul weather through an MCP tool and swapping the notes" loading="lazy"></a>
         <figcaption>The chat checks live Seoul weather through an MCP tool and swaps the notes. Demo mode, without an OpenAI key.</figcaption>
       </figure>
       <div class="text">
         <header class="proj-head">
-          <div class="proj-title"><span class="num" aria-hidden="true">04</span><h3 id="h-sillage">Sillage</h3></div>
-          <p class="proj-meta">Solo · React · FastAPI · MCP</p>
+          <h3 id="h-sillage">Sillage</h3>
+          <p class="proj-meta">Solo, React, FastAPI, MCP</p>
         </header>
         <p>A fragrance-blending web app for people new to perfume. Pick notes, describe a scene or upload a photo; the liquid in a Blender-rendered bottle and the background change color together, and the app recommends real perfumes that share those notes.</p>
         <ul class="points">
@@ -155,37 +255,21 @@
           <li>RAG over 55 perfumes; the LLM picks only from those</li>
           <li>MCP server: perfume search, note lookup, weather</li>
         </ul>
-        <p class="links"><a href="https://github.com/aa9800/Sillage">Code · aa9800/Sillage</a></p>
+        <p class="links"><a href="https://github.com/aa9800/Sillage">Code on GitHub: aa9800/Sillage</a></p>
       </div>
     </article>
 
-    <article class="project compact" id="tripflow" aria-labelledby="h-tripflow">
-      <figure class="shot" style="--ar:1440/1150">
-        <a href="img/tripflow-planner.jpg" aria-label="Open the TripFlow planner screenshot at full size"><img src="img/tripflow-planner.jpg" width="1440" height="1150" alt="TripFlow planner for a two-day Seoul trip with day 1 selected: six ordered stops, walking times between them, and a schematic route map with total distance" loading="lazy"></a>
-        <figcaption>Day-by-day planner captured in the local dev environment without an external map key, so the live map is replaced by a schematic route view.</figcaption>
+    <article class="project compact" id="archive" aria-labelledby="h-archive">
+      <figure class="shot">
+        <a href="img/study-archive.jpg" aria-label="Open the Study Archive screenshot at full size"><img src="img/study-archive.jpg" width="800" height="500" alt="Study Archive list page with coursework entries" loading="lazy"></a>
+        <figcaption>The list of saved coursework entries.</figcaption>
       </figure>
-      <div class="text">
-        <header class="proj-head">
-          <div class="proj-title"><span class="num" aria-hidden="true">05</span><h3 id="h-tripflow">TripFlow</h3></div>
-          <p class="proj-meta">Graduation project · React · Express · MySQL</p>
-        </header>
-        <p>Turns the places in a YouTube travel video into a day-by-day trip plan. It pulls place candidates from the subtitles, checks them on Kakao Maps or Google Maps, and shows each day's route with travel times once you arrange the places yourself.</p>
-        <p class="part"><span>My part</span> I planned and built it myself, with a little help from a friend, using AI coding tools (Claude Code and agy) along the way.</p>
-        <ul class="points">
-          <li>Kakao Maps (Korea) · Google Maps (abroad)</li>
-          <li>React 18, TypeScript, Vite, Node.js/Express, MySQL 8, Redis 7, Docker Compose · KO/EN UI</li>
-        </ul>
-        <p class="links"><a href="https://github.com/aa9800/travel-planner">Code · aa9800/travel-planner</a></p>
-      </div>
-    </article>
-
-    <article class="project mini" id="archive" aria-labelledby="h-archive">
       <header class="proj-head">
-        <div class="proj-title"><span class="num" aria-hidden="true">06</span><h3 id="h-archive">Study Archive</h3></div>
-        <p class="proj-meta">Solo · React · TypeScript · Express</p>
+        <h3 id="h-archive">Study Archive</h3>
+        <p class="proj-meta">Solo, React, TypeScript, Express</p>
       </header>
       <p>A personal coursework archive, running on my own coursework entries. Each entry keeps the problem, code, results and lessons in one place, and saving it commits and pushes the entry to GitHub through the local git CLI, so no token reaches the browser.</p>
-      <p class="links"><a href="https://github.com/aa9800/Mirea">Code · aa9800/Mirea</a></p>
+      <p class="links"><a href="https://github.com/aa9800/Mirea">Code on GitHub: aa9800/Mirea</a></p>
     </article>
   </section>
 
@@ -194,7 +278,6 @@
     <p class="small"><a href="https://github.com/aa9800">GitHub</a> <a href="/privacy.html">Privacy</a></p>
   </footer>
 </main>
-</div>
-<script src="rail.js" defer></script>
+<script src="lap.js" defer></script>
 </body>
 </html>
