@@ -51,5 +51,13 @@
 
   controls.hidden = false;
   show(1);
-  if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+  // Play once, when the lab plan first comes into view.
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      seen.disconnect();
+      if (!frame && Number(slider.value) >= 1000) play();
+    }, { threshold: 0.5 });
+    seen.observe(root.querySelector('.plan'));
+  }
 })();
